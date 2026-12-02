@@ -961,8 +961,8 @@ def main():
             f"{second_direct['decisions']['count']} ({p_value(second['paired']['decision']['p'])})."
         ),
         captioned(
-            f"<b>{tab('fixes')}.</b> The staged workflow before and after the four fixes, on the same machine. "
-            f"Development before the fixes is the rerun on that machine, so it differs slightly from "
+            f"<b>{tab('fixes')}.</b> The staged workflow before and after the four fixes, on the same computer. "
+            f"Development before the fixes is the rerun on that computer, so it differs slightly from "
             f"{fig('results')}.",
             table(fix_table, [150, 78, 62, 70, 58, 50]),
         ),
@@ -1050,19 +1050,20 @@ def main():
         ),
         p("Consistency and cost", "section"),
         p(
-            "Every repeated execution returned the same responses as its first run, 12 of 12 on each of the "
-            "three sets. Results do differ between machines. I ran the development set on an earlier Mac and "
-            f"again on the M5 Max, and {dev['across_machines']['same_responses']} of "
-            f"{dev['across_machines']['executions']} executions returned identical responses while "
-            f"{dev['across_machines']['same_outcomes']} gave the same candidate, match, and decision. No main "
-            "count moved by more than 2 cases. All test and second-test runs used the M5 Max."
+            "The cases that I ran twice gave the same responses both times, in all 12 repeats on each of the "
+            "three sets. The computer did make a difference, though. I ran the development set on two "
+            f"computers, and {dev['across_machines']['same_responses']} of the "
+            f"{dev['across_machines']['executions']} executions gave identical responses, while "
+            f"{dev['across_machines']['same_outcomes']} ended with the same candidate, match, and decision. No "
+            "main count moved by more than 2 cases. Both test sets were run on the same computer."
         ),
         p(
-            f"On the second test set, staged used {more(one['Staged']['input_tokens'], one['Direct']['input_tokens'])} "
-            f"more input tokens and {more(one['Staged']['output_tokens'], one['Direct']['output_tokens'])} more "
-            f"output tokens than direct, and took {one['Staged']['seconds']:.2f} seconds per case instead of "
-            f"{one['Direct']['seconds']:.2f} ({tab('one_call')}). Everything ran locally, so there was no API "
-            "cost."
+            "Staged costs a little more to run. On the second test set it used "
+            f"{more(one['Staged']['input_tokens'], one['Direct']['input_tokens'])} more input tokens and "
+            f"{more(one['Staged']['output_tokens'], one['Direct']['output_tokens'])} more output tokens than "
+            f"direct, and took {one['Staged']['seconds']:.2f} seconds per case instead of "
+            f"{one['Direct']['seconds']:.2f} ({tab('one_call')}). Everything ran on my own computer, so there "
+            "was no API cost."
         ),
         p("Limits", "section"),
         p(
