@@ -8,24 +8,24 @@ simulated in memory.
 
 ## The two workflows
 
-```text
-Direct: sources + CRM -> one model response (fact, match, decision) -> CRM writer
-Staged: sources -> model extraction -> Python matching against the CRM
-        -> model evidence check -> Python decision rules -> CRM writer
-```
+<picture>
+  <source media="(max-width: 767px)" srcset="../assets/fig-workflows-narrow.svg">
+  <img src="../assets/fig-workflows.svg" width="100%" alt="The two workflows. A case holds a request for one fact, source documents, and CRM records. Direct asks one model call to extract, match, verify, and decide. Staged does the same four steps one after another: extract is a model call, match is Python code, verify is a model call, and decide is Python code. Both end in a decision of accept, review, or reject, and only accept writes the fact to the CRM.">
+</picture>
 
-Both workflows get the same extraction instructions and the same update policy. Direct is
-asked to follow the policy in its one response, and staged applies it in Python. In staged,
-the extractor and the verifier read only the sources, while matching and the decision rules
-also read the CRM.
+Both workflows take a case through the same four steps: extract the fact, match it to a CRM
+record, verify the evidence, and decide. They get the same extraction instructions and the same
+update policy. Direct is asked to follow the policy in its one response, and staged applies it
+in Python. In staged, the extractor reads only the sources. The verifier reads the sources, the
+candidate, and the match. Matching and the decision rules also read the CRM.
 
 Splitting a task into chained steps with visible results comes from Wu et al. [1], and Khot
 et al. [2] show that a step can be ordinary code instead of a model.
 
 Two more one-call workflows serve as stronger baselines for the direct workflow. *Direct with
 thinking* is the same prompt with the model's reasoning mode turned on, so it can reason before
-it answers. *Guided direct* adds the checks that staged runs in Python to the prompt, asks the
-model to record each check before deciding, and gives three worked examples.
+it answers. *Guided direct* adds the checks that staged makes in its separate steps to the
+prompt, asks the model to record each check before deciding, and gives three worked examples.
 
 ## What the model extracts
 
@@ -74,9 +74,10 @@ Sending a doubtful case to review is a reject option in the sense of Chow [11]. 
 between accuracy on the accepted cases and coverage of the useful ones resembles the tradeoff
 studied in selective classification [12].
 
-The writer copies the initial CRM, checks the record type, and stores an accepted value with
-its date, source, and quote. Other records and facts stay as they were. Every execution starts
-from the same original CRM, and an invalid response writes nothing.
+The CRM writer is the Python code that saves an accepted update. It copies the initial CRM,
+checks the record type, and stores the accepted value with its date, source, and quote. Other
+records and facts stay as they were. Every execution starts from the same original CRM, and an
+invalid response writes nothing.
 
 ## Fixes after the test
 
@@ -90,6 +91,9 @@ The prompts, the model, and the direct workflow are the same in both.
 | Missing organization | An organization written as the string "null" counts as missing |
 | Unknown CRM organization | A CRM record without an organization does not conflict with a stated organization |
 | Longer or shorter names | A name that lengthens or shortens an existing record's name is ambiguous, not a new record |
+
+The first two fixes run as a Python check right after extraction, and the other two are part
+of matching.
 
 `--workflow 3` runs the original version, and saved runs record which version they used, so
 both can be replayed. The confirmed failures are regression tests in
@@ -136,9 +140,9 @@ and whether unrelated records stayed the same. Main results use one execution pe
 method, and repeats only measure consistency. Local inference bills no API cost.
 
 The reports give 95% Wilson intervals [15] for rates and an exact McNemar test [16] for paired
-differences. The interval for a paired difference is a normal approximation. Kapoor et al. [17] argue that agent evaluations should look beyond accuracy and
-work out where a gain comes from, which is why the analysis also scores parts of the workflow
-separately.
+differences. The interval for a paired difference is a normal approximation. Kapoor et al. [17]
+argue that agent evaluations should look beyond accuracy and work out where a gain comes from,
+which is why the analysis also scores parts of the workflow separately.
 
 ## Code layout
 

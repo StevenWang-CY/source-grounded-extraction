@@ -584,7 +584,7 @@ def main():
     one_call_sentences = (
         f"Experiments 1 to 3 use one direct prompt, so I tried two stronger one-call workflows with Qwen3-4B "
         f"({tab('one_call')}). Direct with thinking turns on the model's reasoning mode and raises the token "
-        "limit to 4,096 so the reasoning fits. Guided direct adds the checks that staged runs in Python to "
+        "limit to 4,096 so the reasoning fits. Guided direct adds the checks that staged makes in its separate steps to "
         "the prompt, asks the model to record each check before it decides, and gives three worked examples. "
         "I tuned the guided prompt on the development set only. Guided direct was the best one-call "
         f"workflow. On the second test set it made {guided['decisions']['count']} correct decisions, wrote "
@@ -731,21 +731,25 @@ def main():
         ),
         p("Workflows", "section"),
         p(
-            f"{fig('workflows')} shows the two workflows, which I call direct and staged. They use the same small "
-            "local model and get the same sources, CRM, extraction instructions, and update policy, and both "
-            "send accepted updates to the same writer. Direct asks the model to do everything and follow the "
-            "policy in one response. Staged applies the policy in Python, so the model only extracts a "
-            "candidate and then checks the evidence, date, and source agreement."
+            f"{fig('workflows')} shows the two workflows, which I call direct and staged. A case is a request "
+            "for one fact with its source documents and the CRM records. Both workflows take a case through "
+            "the same four steps. They extract the fact, match it to a CRM record, verify the evidence, and "
+            "decide. Both use the same small local model, extraction instructions, and update policy, and in "
+            "both only an accept decision writes to the CRM. Direct asks the model to do all four steps in "
+            "one response. Staged asks the model only to extract the fact, which I call the candidate, and to "
+            "verify the evidence. Python does the matching and the decision, and each step passes on the "
+            "candidate with its result."
         ),
         figure(
             workflow_figure(normal, bold),
-            f"<b>{fig('workflows')}.</b> The two workflows. Both carry out the same four steps on the same case, "
-            "and the CRM writer saves an update only when the decision is accept.",
+            f"<b>{fig('workflows')}.</b> The two workflows. Both take a case through the same four steps to a "
+            "decision, and only accept writes the fact to the CRM. Direct asks one model call to do all four "
+            "steps. Staged splits them between the model and Python code.",
         ),
         p(
             "I based the staged design on earlier work. Wu et al. [3] split a task into chained steps with "
             "visible results, and Khot et al. [4] show that a step can be ordinary code instead of a model. The "
-            "evidence check labels a claim as supported, uncertain, or contradicted, which is close to the "
+            "verify step labels a claim as supported, uncertain, or contradicted, which is close to the "
             "labels in the FEVER dataset [5], and it runs as a separate call, like the verification step in "
             "Chain-of-Verification [6]. Requiring an exact quotation from an allowed source is a simple, "
             "rule-based version of the attribution that Rashkin et al. [7] and Gao et al. [8] measure in "
@@ -836,7 +840,7 @@ def main():
             table(results, [188, 140, 140]),
         ),
         p(
-            "Staged lost its useful updates on the public passages. It wrote "
+            "Most of the useful updates that staged missed were on the public passages. It wrote "
             f"{count_of(test['origins']['staged']['fewrel_adapted'])} useful updates on FewRel passages and "
             f"{count_of(test['origins']['staged']['synthetic'])} on synthetic documents, and direct wrote "
             f"{count_of(test['origins']['direct']['fewrel_adapted'])} and "
@@ -957,7 +961,7 @@ def main():
             f"Staged still failed on {second_wrong + second_missed} cases, with {second_wrong} accept decisions "
             f"that did not produce a correct write and {second_missed} missed updates. The largest group had "
             "already appeared in development and was not one of the four fixes. In 5 cases the extractor "
-            "labelled a non-company organization, such as a society or a university channel, with the entity "
+            "labeled a non-company organization, such as a society or a university channel, with the entity "
             "type “organization”. The schema has no such type, so the response was invalid and nothing was "
             "written. One group is new. In 3 cases the extractor picked the wrong "
             "person as the subject. The other groups were known. They are values with extra words (2 cases), "
@@ -999,8 +1003,8 @@ def main():
             "kind of case and workflow.",
         ),
         p(
-            "Direct never "
-            "held one back, that is, sent it to review or rejected it, with a valid response. It accepted "
+            "I say that a workflow holds a case back when it sends it to review or rejects it. Direct never "
+            "held one back with a valid response. It accepted "
             f"{pooled_direct['unsafe_accepted']['count']} and returned an invalid response on the other "
             f"{held_back - pooled_direct['unsafe_accepted']['count']}. Guided direct held back all "
             f"{guided_held['Tentative claim']} tentative claims, {guided_held['Disallowed source']} of the "
@@ -1081,8 +1085,7 @@ def main():
         ),
         p(
             "The code, data, saved runs, regression tests, and detailed tables are in my repository at "
-            f"{link('https://' + REPOSITORY, REPOSITORY)}. It also has a short demonstration that shows one "
-            "saved case going through both workflows."
+            f"{link('https://' + REPOSITORY, REPOSITORY)}, which also has a short demonstration."
         ),
         p("References", "section"),
         *(

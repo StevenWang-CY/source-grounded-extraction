@@ -8,11 +8,14 @@ fact, find the right record, check the evidence, and then **accept** the update,
 **review**, or **reject** it. I wanted to know whether splitting this work into steps makes the
 updates more reliable, so I compared two workflows that use the same small local model.
 
-```text
-Direct: sources + CRM -> one model response (fact, match, decision) -> CRM writer
-Staged: sources -> model extraction -> Python matching against the CRM
-        -> model evidence check -> Python decision rules -> CRM writer
-```
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/fig-workflows-narrow.svg">
+  <img src="assets/fig-workflows.svg" width="100%" alt="The two workflows. A case holds a request for one fact, source documents, and CRM records. Direct asks one model call to extract, match, verify, and decide. Staged does the same four steps one after another: extract is a model call, match is Python code, verify is a model call, and decide is Python code. Both end in a decision of accept, review, or reject, and only accept writes the fact to the CRM.">
+</picture>
+
+Direct asks the model for the fact, the match, and the decision in one response. Staged asks
+the model only to extract the fact and to verify the evidence, and does the matching and the
+decision in Python.
 
 The [final report](reports/EAS_0099_Final_Report.pdf) has the full results and references. The
 earlier [progress update](reports/EAS_0099_Progress_Update.pdf) covers the development cases.
@@ -33,10 +36,10 @@ that could be chance with only 38 useful cases.
   <img src="assets/fig-stages.svg" width="100%" alt="Two bar charts of workflow variants on the 66 test cases. Review/reject cases accepted, of 28: direct 21, direct's candidate with Python steps 9, staged extraction with Python steps 3, full staged 2, answer-key candidate 2. Correct decisions, of 66: 38, 51, 55, 55, and 63.">
 </picture>
 
-Most of the gain comes from doing the matching and the decision in Python. "+ Python" means
-that these two steps run on the candidate with no verifier. The hatched bar feeds the answer
-key's candidate to the verifier and the Python steps. They then make 63 of 66 correct
-decisions, so most of the remaining errors come from extraction.
+Most of the gain comes from doing the matching and the decision in Python. "+ Python" means that
+these two steps run on the extracted fact (the candidate) with no verifier. The hatched bar
+feeds the answer key's candidate to the verifier and the Python steps. They then make 63 of 66
+correct decisions, so most of the remaining errors come from extraction.
 
 After the test I fixed four problems in the Python steps and built a second test set of 66 new
 cases to check the fixes. On those cases the fixes raised correct writes from 21 to 25 of 38.

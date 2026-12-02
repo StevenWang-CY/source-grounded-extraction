@@ -1,19 +1,20 @@
-"""Black and white figures for the final report, drawn with ReportLab shapes.
+"""Figures for the final report, drawn with ReportLab shapes.
 
-Open circles are the direct workflow, open squares are guided direct, and filled circles are
-the staged workflow in every chart, so the figures also read in a grayscale print.
+The workflow figure is in color. Its drawing is in workflow_drawing.py, which the README
+figure shares. The charts are black and white: open circles are the direct workflow, open
+squares are guided direct, and filled circles are the staged workflow in every chart, so
+they also read in a grayscale print.
 """
 
 from reportlab.graphics.shapes import Circle, Drawing, Line, Polygon, PolyLine, Rect, String
 from reportlab.lib.colors import HexColor, black, white
 from reportlab.pdfbase.pdfmetrics import stringWidth
+from workflow_drawing import WIDE, draw_wide
 
 TEXT_WIDTH = 468
-MODEL_GRAY = HexColor("#D9D9D9")
+GRAY = HexColor("#D9D9D9")
 GRID = HexColor("#BFBFBF")
-DIVIDER = HexColor("#7F7F7F")
 SMALL = 8
-STEPS = ("Extract the fact", "Match the record", "Check the evidence", "Make the decision")
 # Each workflow's key, name, marker (filled, square), and line dash in the charts.
 SERIES = (
     ("direct", "Direct", (False, False), [2.5, 2]),
@@ -23,9 +24,26 @@ SERIES = (
 # What happened to a review/reject case, with its fill and its name in the key.
 OUTCOMES = (
     ("accepted", black, "Accepted"),
-    ("invalid", MODEL_GRAY, "Invalid response, nothing written"),
+    ("invalid", GRAY, "Invalid response, nothing written"),
     ("held", white, "Sent to review or rejected"),
 )
+# The workflow figure's colors. Green is a model call, lavender is Python code, and orange is
+# the fact. Each style is (fill, stroke, stroke width, dash).
+INK, NAVY, SLATE, FLOW = (HexColor(c) for c in ("#14181F", "#27334A", "#98A2AC", "#8AA4C4"))
+STYLES = {
+    "panel": (HexColor("#F3F5F7"), None, 0, None),
+    "group": (None, HexColor("#5C6675"), 0.6, [2.5, 2]),
+    "model": (HexColor("#BDE2C8"), NAVY, 0.6, None),
+    "python": (HexColor("#EDE8F9"), NAVY, 0.6, None),
+    "chip": (white, NAVY, 0.6, None),
+    "page": (white, NAVY, 0.5, None),
+    "table": (white, None, 0, None),
+    "table_head": (HexColor("#E4E8EC"), None, 0, None),
+    "outline": (None, NAVY, 0.5, None),
+    "fact": (HexColor("#F2A765"), None, 0, None),
+}
+LINES = {"ink_line": (SLATE, 0.6), "rule": (SLATE, 0.5)}
+ARROW_WIDTH, ARROW_HEAD = 1.4, 4.6
 
 
 class Canvas:
@@ -62,95 +80,119 @@ class Canvas:
                 x += 7 + stringWidth(label, self.normal, SMALL) + 16
 
 
-def workflow_figure(normal, bold):
-    """The two workflows as the same four steps, between the case and the shared CRM writer.
+class ReportPen:
+    """Draws workflow_drawing's shapes in a ReportLab drawing, whose y axis points up."""
 
-    Direct is one gray box that holds all four steps. Staged has one box per step, gray for a
-    model call and white for Python code.
-    """
-    box_height, gap, side, head = 26, 16, 44, 4.5
-    staged_y = 20
-    direct_y = staged_y + box_height + 24
-    canvas = Canvas(direct_y + box_height + 13, normal, bold)
-    drawing = canvas.drawing
-    left, right = side + 18, TEXT_WIDTH - side - 32
-    width = (right - left - gap * 3) / 4
-    centers = [left + index * (width + gap) + width / 2 for index in range(len(STEPS))]
+    def __init__(self, width, height, normal, bold):
+        self.drawing = Drawing(width, height)
+        self.height, self.normal, self.bold = height, normal, bold
 
-    def box(x, y, w, h, fill, dash=None):
-        drawing.add(
+    def rect(self, x, y, w, h, kind, radius=0):
+        fill, stroke, width, dash = STYLES[kind]
+        self.drawing.add(
             Rect(
                 x,
-                y,
+                self.height - y - h,
                 w,
                 h,
-                rx=3,
-                ry=3,
+                rx=radius,
+                ry=radius,
                 fillColor=fill,
-                strokeColor=black,
-                strokeWidth=0.6,
+                strokeColor=stroke,
+                strokeWidth=width,
                 strokeDashArray=dash,
             )
         )
 
-    def label(x, y, lines):
-        top = y + (len(lines) - 1) * 4.6 - 2.7
-        for index, line in enumerate(lines):
-            canvas.text(x, top - index * 9.2, line)
+    def line(self, x0, y0, x1, y1, kind):
+        color, width = LINES[kind]
+        self.drawing.add(
+            Line(x0, self.height - y0, x1, self.height - y1, strokeColor=color, strokeWidth=width)
+        )
 
-    def arrow(start, end, y):
-        canvas.line(start, y, end - head + 0.5, y, 0.8)
-        drawing.add(
+    def flow(self, *points):
+        """A line that carries the flow without ending in an arrowhead."""
+        flat = [c for x, y in points for c in (x, self.height - y)]
+        self.drawing.add(PolyLine(flat, strokeColor=FLOW, strokeWidth=ARROW_WIDTH))
+
+    def dot(self, x, y):
+        """Where one flow splits in two."""
+        self.drawing.add(
+            Circle(x, self.height - y, 2, fillColor=FLOW, strokeColor=FLOW, strokeWidth=0)
+        )
+
+    def arrow(self, start, end):
+        """A straight arrow with a real shaft: at least two head lengths long."""
+        (x0, y0), (x1, y1) = start, end
+        length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        assert length >= 2 * ARROW_HEAD, f"An arrow of {length:.1f} pt has no room for a shaft"
+        ux, uy = (x1 - x0) / length, (y1 - y0) / length
+        bx, by = x1 - ux * ARROW_HEAD, y1 - uy * ARROW_HEAD
+        half = ARROW_HEAD / 2
+
+        def point(x, y):
+            return [x, self.height - y]
+
+        self.drawing.add(
+            PolyLine(
+                point(x0, y0) + point(bx + ux * 0.3, by + uy * 0.3),
+                strokeColor=FLOW,
+                strokeWidth=ARROW_WIDTH,
+            )
+        )
+        self.drawing.add(
             Polygon(
-                [end, y, end - head, y + 2, end - head, y - 2],
-                fillColor=black,
-                strokeColor=black,
+                point(x1, y1)
+                + point(bx - uy * half, by + ux * half)
+                + point(bx + uy * half, by - ux * half),
+                fillColor=FLOW,
+                strokeColor=FLOW,
                 strokeWidth=0,
             )
         )
 
-    def title(y, name, note):
-        canvas.text(left, y, name, 8.5, "start", True)
-        canvas.text(left + stringWidth(name, bold, 8.5) + 6, y, note, anchor="start")
-
-    # The case on the left and the writer on the right are shared by both workflows.
-    bottom, top = staged_y, direct_y + box_height
-    box(0, bottom, side, top - bottom, white, [2.5, 2])
-    label(side / 2, (bottom + top) / 2, ["Sources", "and CRM"])
-    box(TEXT_WIDTH - side, bottom, side, top - bottom, white)
-    label(TEXT_WIDTH - side / 2, (bottom + top) / 2, ["CRM", "writer"])
-    for y in (direct_y + box_height / 2, staged_y + box_height / 2):
-        arrow(side + 1, left - 1, y)
-        arrow(right + 1, TEXT_WIDTH - side - 1, y)
-        canvas.text((right + TEXT_WIDTH - side) / 2 - 1, y + 3.5, "accept", 7.5)
-
-    title(direct_y + box_height + 5, "Direct", "one model call does all four steps")
-    box(left, direct_y, right - left, box_height, MODEL_GRAY)
-    for x in centers[:-1]:
-        divider = x + (width + gap) / 2
-        canvas.line(divider, direct_y + 6, divider, direct_y + box_height - 6, 0.5, DIVIDER)
-    for x, step in zip(centers, STEPS):
-        label(x, direct_y + box_height / 2, [step])
-
-    title(
-        staged_y + box_height + 5,
-        "Staged",
-        "the model does two steps and Python code does the other two",
-    )
-    for index, (x, step) in enumerate(zip(centers, STEPS)):
-        box(x - width / 2, staged_y, width, box_height, white if index % 2 else MODEL_GRAY)
-        label(x, staged_y + box_height / 2, [step])
-        if x != centers[-1]:
-            arrow(x + width / 2 + 1, x + width / 2 + gap - 1, staged_y + box_height / 2)
-
-    x = left
-    for name, fill in (("Model call", MODEL_GRAY), ("Python code", white)):
-        drawing.add(
-            Rect(x, 1.5, 14, 8, rx=1.5, ry=1.5, fillColor=fill, strokeColor=black, strokeWidth=0.6)
+    def text(self, x, y, value, anchor="middle"):
+        self.drawing.add(
+            String(
+                x,
+                self.height - y,
+                value,
+                fontName=self.normal,
+                fontSize=SMALL,
+                fillColor=INK,
+                textAnchor=anchor,
+            )
         )
-        canvas.text(x + 19, 3, name, anchor="start")
-        x += 19 + stringWidth(name, normal, SMALL) + 18
-    return drawing
+
+    def title(self, x, y, name, note=None, anchor="start"):
+        """A bold name, with an optional description after it in the regular weight."""
+        self.drawing.add(
+            String(
+                x,
+                self.height - y,
+                name,
+                fontName=self.bold,
+                fontSize=8.5,
+                fillColor=INK,
+                textAnchor=anchor,
+            )
+        )
+        if note:
+            self.note(x + stringWidth(name, self.bold, 8.5) + 5, y, note)
+
+    def note(self, x, y, value):
+        """A description in the regular weight, starting at x."""
+        self.text(x, y, value, "start")
+
+    def text_width(self, value):
+        return stringWidth(value, self.normal, SMALL)
+
+
+def workflow_figure(normal, bold):
+    """The two workflows, between a case on the left and the decision on the right."""
+    pen = ReportPen(*WIDE, normal, bold)
+    draw_wide(pen)
+    return pen.drawing
 
 
 def results_figure(panels, normal, bold):

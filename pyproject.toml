@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crm-extraction-study"
-version = "1.1.0"
+version = "1.2.0"
 description = "A small study of source-grounded CRM extraction and verification"
 requires-python = ">=3.11"
 dependencies = []
@@ -12,7 +12,8 @@ dependencies = []
 [project.optional-dependencies]
 local = ["mlx-lm>=0.26,<0.31; sys_platform == 'darwin' and platform_machine == 'arm64'"]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
-report = ["reportlab>=4,<5", "fonttools>=4.40,<5"]
+# Exact versions, so the figures and the report rebuild to the same bytes.
+report = ["reportlab==4.5.1", "fonttools==4.68.0"]
 
 [project.scripts]
 crm-study = "crm_study.cli:main"

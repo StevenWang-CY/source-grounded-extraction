@@ -13,6 +13,9 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from workflow_drawing import NARROW as WORKFLOW_NARROW
+from workflow_drawing import WIDE as WORKFLOW_WIDE
+from workflow_drawing import draw_narrow, draw_wide
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "results/analysis"
@@ -62,6 +65,41 @@ text{fill:#e6edf3}
 }
 """
 
+# The workflow figure's own classes. Green is a model call, lavender is Python code, and
+# orange is the fact.
+WORKFLOW_STYLE = """
+.wf-panel{fill:#f3f5f7}
+.wf-group{fill:none;stroke:#5c6675;stroke-width:1.4;stroke-dasharray:6 5}
+.wf-model{fill:#bde2c8;stroke:#27334a;stroke-width:1.5}
+.wf-python{fill:#ede8f9;stroke:#27334a;stroke-width:1.5}
+.wf-chip{fill:#ffffff;stroke:#27334a;stroke-width:1.5}
+.wf-page{fill:#ffffff;stroke:#27334a;stroke-width:1.2}
+.wf-table{fill:#ffffff}
+.wf-table_head{fill:#e4e8ec}
+.wf-outline{fill:none;stroke:#27334a;stroke-width:1.2}
+.wf-fact{fill:#f2a765}
+.wf-ink_line{stroke:#98a2ac;stroke-width:1.4}
+.wf-rule{stroke:#98a2ac;stroke-width:1.2}
+.wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4}
+.wf-head{fill:#8aa4c4}
+@media (prefers-color-scheme:dark){
+.wf-panel{fill:#151a21}
+.wf-group{stroke:#8b949e}
+.wf-model{fill:#2d5341;stroke:#c9d1d9}
+.wf-python{fill:#392a55;stroke:#c9d1d9}
+.wf-chip{fill:#0d1117;stroke:#c9d1d9}
+.wf-page{fill:#0d1117;stroke:#c9d1d9}
+.wf-table{fill:#0d1117}
+.wf-table_head{fill:#343b44}
+.wf-outline{stroke:#c9d1d9}
+.wf-fact{fill:#ef9a63}
+.wf-ink_line{stroke:#8b949e}
+.wf-rule{stroke:#8b949e}
+.wf-flow{stroke:#506b8c}
+.wf-head{fill:#506b8c}
+}
+"""
+
 HATCH = (
     '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" '
     'patternTransform="rotate(45)"><rect class="hatch-page" width="7" height="7"/>'
@@ -77,9 +115,10 @@ class Figure:
     advances = font["hmtx"]
     units = font["head"].unitsPerEm
 
-    def __init__(self, width, height, description):
+    def __init__(self, width, height, description, style=""):
         self.width, self.height, self.description = width, height, description
         self.parts, self.boxes, self.characters = [], [], set()
+        self.style = STYLE + style
 
     def measure(self, value, size):
         return sum(self.advances[self.glyphs[ord(c)]][0] for c in value) * size / self.units
@@ -170,12 +209,95 @@ class Figure:
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
             f'width="{self.width}" height="{self.height}" role="img">\n'
             f"<desc>{escape(self.description)}</desc>\n"
-            f"<style>{self.font_face()}{STYLE}</style>\n{HATCH}\n"
+            f"<style>{self.font_face()}{self.style}</style>\n{HATCH}\n"
             f'<rect class="page" width="{self.width}" height="{self.height}"/>\n{body}\n</svg>\n'
         )
         ASSETS.mkdir(exist_ok=True)
         (ASSETS / name).write_text(svg)
         print(f"Wrote assets/{name}.")
+
+
+class WorkflowPen:
+    """Draws workflow_drawing's shapes on a figure, scaled from its units to the figure's."""
+
+    head = 11
+
+    def __init__(self, size, width, description):
+        self.scale = width / size[0]
+        self.figure = Figure(width, round(size[1] * self.scale), description, WORKFLOW_STYLE)
+
+    def rect(self, x, y, w, h, kind, radius=0):
+        x, y, w, h, radius = (value * self.scale for value in (x, y, w, h, radius))
+        self.figure.parts.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{radius:.1f}" '
+            f'class="wf-{kind}"/>'
+        )
+
+    def line(self, x0, y0, x1, y1, kind):
+        self.figure.line(*(value * self.scale for value in (x0, y0, x1, y1)), f"wf-{kind}")
+
+    def flow(self, *points):
+        """A line that carries the flow without ending in an arrowhead."""
+        path = " ".join(f"{x * self.scale:.1f},{y * self.scale:.1f}" for x, y in points)
+        self.figure.parts.append(f'<polyline class="wf-flow" points="{path}"/>')
+
+    def dot(self, x, y):
+        """Where one flow splits in two."""
+        self.figure.parts.append(
+            f'<circle class="wf-head" cx="{x * self.scale:.1f}" cy="{y * self.scale:.1f}" r="4.8"/>'
+        )
+
+    def arrow(self, start, end):
+        """A straight arrow with a real shaft: at least two head lengths long."""
+        (x0, y0), (x1, y1) = ((x * self.scale, y * self.scale) for x, y in (start, end))
+        length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        if length < 2 * self.head:
+            raise ValueError(f"An arrow of {length:.0f} units has no room for a shaft")
+        ux, uy = (x1 - x0) / length, (y1 - y0) / length
+        bx, by = x1 - ux * self.head, y1 - uy * self.head
+        half = self.head / 2
+        self.figure.line(x0, y0, bx + ux, by + uy, "wf-flow")
+        self.figure.parts.append(
+            f'<path class="wf-head" d="M{x1:.1f} {y1:.1f}L{bx - uy * half:.1f} {by + ux * half:.1f}'
+            f'L{bx + uy * half:.1f} {by - ux * half:.1f}Z"/>'
+        )
+
+    def text(self, x, y, value, anchor="middle"):
+        self.figure.text(x * self.scale, y * self.scale, value, NAME, anchor)
+
+    def title(self, x, y, name, note=None, anchor="start"):
+        """A name at the label size, with an optional description after it as a note."""
+        x, y = x * self.scale, y * self.scale
+        self.figure.text(x, y, name, LABEL, anchor)
+        if note:
+            self.figure.text(
+                x + self.figure.measure(name, LABEL) + 12, y, note, NOTE, "start", "soft"
+            )
+
+    def note(self, x, y, value):
+        """A description in the softer ink, starting at x."""
+        self.figure.text(x * self.scale, y * self.scale, value, NOTE, "start", "soft")
+
+    def text_width(self, value):
+        return self.figure.measure(value, NAME) / self.scale
+
+
+def workflow_figures():
+    """The two workflows, wide and narrow, from the drawing the report also uses."""
+    description = (
+        "The two workflows. A case holds a request for one fact, source documents, and CRM "
+        "records. Direct asks one model call to extract, match, verify, and decide. Staged does "
+        "the same four steps one after another: extract is a model call, match is Python code, "
+        "verify is a model call, and decide is Python code. Both end in a decision of accept, "
+        "review, or reject, and only accept writes the fact to the CRM."
+    )
+    for name, size, width, draw in (
+        ("fig-workflows.svg", WORKFLOW_WIDE, WIDE, draw_wide),
+        ("fig-workflows-narrow.svg", WORKFLOW_NARROW, NARROW, draw_narrow),
+    ):
+        pen = WorkflowPen(size, width, description)
+        draw(pen)
+        pen.figure.save(name)
 
 
 def percent(row):
@@ -555,6 +677,7 @@ def kinds_narrow(kinds, workflows):
 
 
 def main():
+    workflow_figures()
     a = json.loads((ANALYSIS / "test.json").read_text())
     table = a["main"]
     measures = [

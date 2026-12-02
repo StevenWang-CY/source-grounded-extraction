@@ -87,8 +87,9 @@ of helping it.
 
 - **Direct with thinking** uses the same prompt and turns on the model's reasoning mode. The
   token limit goes up to 4,096 so the reasoning fits.
-- **Guided direct** adds the checks that staged runs in Python to the prompt, asks the model to
-  record each check before deciding, and gives three worked examples with made-up entities.
+- **Guided direct** adds the checks that staged makes in its separate steps to the prompt, asks
+  the model to record each check before deciding, and gives three worked examples with made-up
+  entities.
 
 I tuned the guided prompt on the development set only, with Qwen3-4B, and changed it once. Its
 first version had three examples that all stated a date and an organization, and the model
@@ -108,11 +109,11 @@ tests against staged, and the review/reject cases split by kind.
 ## Model sizes
 
 The model-size runs use Qwen3-1.7B, 8B, and 14B in 4-bit form, with the same prompts and
-settings as Qwen3-4B. That includes the guided prompt, which was tuned for Qwen3-4B only. I also tried one model each from three other families on six development
-cases, which is 12 executions per model. Llama 3.2 3B returned 7 invalid responses, Phi-4-mini
-returned 11, and Gemma 3 4B returned 8. The prompts were written for Qwen3, so I left these
-models out instead of comparing workflows on mostly invalid output. That trial is not saved
-in `results/`.
+settings as Qwen3-4B. That includes the guided prompt, which was tuned for Qwen3-4B only. I also
+tried one model each from three other families on six development cases, which is 12 executions
+per model. Llama 3.2 3B returned 7 invalid responses, Phi-4-mini returned 11, and Gemma 3 4B
+returned 8. The prompts were written for Qwen3, so I left these models out instead of comparing
+workflows on mostly invalid output. That trial is not saved in `results/`.
 
 ## Replaying saved runs
 

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 935" width="420" height="935" role="img">
+<desc>The two workflows. A case holds a request for one fact, source documents, and CRM records. Direct asks one model call to extract, match, verify, and decide. Staged does the same four steps one after another: extract is a model call, match is Python code, verify is a model call, and decide is Python code. Both end in a decision of accept, review, or reject, and only accept writes the fact to the CRM.</desc>
+<style>@font-face{font-family:'STIX Two Text';src:url(data:font/woff;base64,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) format('woff')}
+svg{font-family:'STIX Two Text',serif;font-size:21px}
+text{fill:#1f2328}
+.soft{fill:#3d444d}
+.mute{fill:#656d76}
+.page{fill:#ffffff}
+.grid{stroke:#e3e7ee;stroke-width:1}
+.axis{stroke:#2b3138;stroke-width:1.2}
+.bar{stroke:#2b3138;stroke-width:1.1}
+.whisker{stroke:#1f2328;stroke-width:1.5}
+.direct{fill:#b7bdc8}
+.guided{fill:#e4e7ed}
+.partial{fill:#c5d9f4}
+.staged{fill:#3a7bd5}
+.accepted{fill:#1f2328}
+.invalid{fill:#9aa1ab}
+.held{fill:#ffffff}
+.answer-key{fill:url(#hatch)}
+.hatch-page{fill:#ffffff}
+.hatch-line{stroke:#656d76;stroke-width:1.6}
+@media (prefers-color-scheme:dark){
+text{fill:#e6edf3}
+.soft{fill:#c9d1d9}
+.mute{fill:#9198a1}
+.page{fill:#0d1117}
+.grid{stroke:#2a3038}
+.axis{stroke:#d0d7de}
+.bar{stroke:#d0d7de}
+.whisker{stroke:#e6edf3}
+.direct{fill:#68717d}
+.guided{fill:#343b44}
+.partial{fill:#24405f}
+.staged{fill:#5b9bf0}
+.accepted{fill:#e6edf3}
+.invalid{fill:#6e7681}
+.held{fill:#0d1117}
+.hatch-page{fill:#0d1117}
+.hatch-line{stroke:#9198a1}
+}
+
+.wf-panel{fill:#f3f5f7}
+.wf-group{fill:none;stroke:#5c6675;stroke-width:1.4;stroke-dasharray:6 5}
+.wf-model{fill:#bde2c8;stroke:#27334a;stroke-width:1.5}
+.wf-python{fill:#ede8f9;stroke:#27334a;stroke-width:1.5}
+.wf-chip{fill:#ffffff;stroke:#27334a;stroke-width:1.5}
+.wf-page{fill:#ffffff;stroke:#27334a;stroke-width:1.2}
+.wf-table{fill:#ffffff}
+.wf-table_head{fill:#e4e8ec}
+.wf-outline{fill:none;stroke:#27334a;stroke-width:1.2}
+.wf-fact{fill:#f2a765}
+.wf-ink_line{stroke:#98a2ac;stroke-width:1.4}
+.wf-rule{stroke:#98a2ac;stroke-width:1.2}
+.wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4}
+.wf-head{fill:#8aa4c4}
+@media (prefers-color-scheme:dark){
+.wf-panel{fill:#151a21}
+.wf-group{stroke:#8b949e}
+.wf-model{fill:#2d5341;stroke:#c9d1d9}
+.wf-python{fill:#392a55;stroke:#c9d1d9}
+.wf-chip{fill:#0d1117;stroke:#c9d1d9}
+.wf-page{fill:#0d1117;stroke:#c9d1d9}
+.wf-table{fill:#0d1117}
+.wf-table_head{fill:#343b44}
+.wf-outline{stroke:#c9d1d9}
+.wf-fact{fill:#ef9a63}
+.wf-ink_line{stroke:#8b949e}
+.wf-rule{stroke:#8b949e}
+.wf-flow{stroke:#506b8c}
+.wf-head{fill:#506b8c}
+}
+</style>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-page" width="7" height="7"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>
+<rect class="page" width="420" height="935"/>
+<rect x="2.4" y="1.2" width="415.2" height="109.8" rx="14.3" class="wf-group"/>
+<text x="21.5" y="63.2" font-size="21" text-anchor="start">Case</text>
+<rect x="95.5" y="23.9" width="40.6" height="52.5" rx="3.6" class="wf-page"/>
+<rect x="107.4" y="33.4" width="40.6" height="52.5" rx="3.6" class="wf-page"/>
+<line x1="113.4" y1="43.0" x2="134.8" y2="43.0" class="wf-ink_line"/>
+<line x1="113.4" y1="50.8" x2="142.0" y2="50.8" class="wf-ink_line"/>
+<rect x="113.4" y="56.1" width="25.1" height="5.7" rx="1.4" class="wf-fact"/>
+<line x1="113.4" y1="66.6" x2="142.0" y2="66.6" class="wf-ink_line"/>
+<line x1="113.4" y1="74.5" x2="134.8" y2="74.5" class="wf-ink_line"/>
+<text x="157.5" y="63.2" font-size="20" text-anchor="start">Sources</text>
+<rect x="248.2" y="27.4" width="81.1" height="57.3" rx="3.6" class="wf-table"/>
+<rect x="248.2" y="27.4" width="81.1" height="14.3" rx="3.6" class="wf-table_head"/>
+<line x1="248.2" y1="41.8" x2="329.3" y2="41.8" class="wf-rule"/>
+<line x1="248.2" y1="56.1" x2="329.3" y2="56.1" class="wf-rule"/>
+<line x1="248.2" y1="70.4" x2="329.3" y2="70.4" class="wf-rule"/>
+<line x1="282.3" y1="27.4" x2="282.3" y2="84.7" class="wf-rule"/>
+<rect x="248.2" y="27.4" width="81.1" height="57.3" rx="3.6" class="wf-outline"/>
+<text x="338.9" y="63.2" font-size="20" text-anchor="start">CRM</text>
+<rect x="2.4" y="158.7" width="198.1" height="470.1" rx="16.7" class="wf-panel"/>
+<text x="23.9" y="187.3" font-size="21" text-anchor="start">Direct</text>
+<text x="23.9" y="212.4" font-size="18" text-anchor="start" class="soft">one model call</text>
+<line x1="101.4" y1="632.4" x2="101.4" y2="648.6" class="wf-flow"/>
+<path class="wf-head" d="M101.4 658.6L95.9 647.6L106.9 647.6Z"/>
+<rect x="219.5" y="158.7" width="198.1" height="470.1" rx="16.7" class="wf-panel"/>
+<text x="241.0" y="187.3" font-size="21" text-anchor="start">Staged</text>
+<text x="241.0" y="212.4" font-size="18" text-anchor="start" class="soft">two model calls,</text>
+<text x="241.0" y="235.1" font-size="18" text-anchor="start" class="soft">two Python steps</text>
+<line x1="318.6" y1="632.4" x2="318.6" y2="648.6" class="wf-flow"/>
+<path class="wf-head" d="M318.6 658.6L313.1 647.6L324.1 647.6Z"/>
+<polyline class="wf-flow" points="210.0,113.4 210.0,132.4"/>
+<polyline class="wf-flow" points="101.4,132.4 318.6,132.4"/>
+<circle class="wf-head" cx="210.0" cy="132.4" r="4.8"/>
+<line x1="101.4" y1="132.4" x2="101.4" y2="145.1" class="wf-flow"/>
+<path class="wf-head" d="M101.4 155.1L95.9 144.1L106.9 144.1Z"/>
+<line x1="318.6" y1="132.4" x2="318.6" y2="145.1" class="wf-flow"/>
+<path class="wf-head" d="M318.6 155.1L313.1 144.1L324.1 144.1Z"/>
+<rect x="34.6" y="249.4" width="133.6" height="362.7" rx="19.1" class="wf-model"/>
+<rect x="46.5" y="261.3" width="109.8" height="38.2" rx="7.2" class="wf-chip"/>
+<text x="101.4" y="287.1" font-size="20" text-anchor="middle">Extract</text>
+<rect x="251.8" y="254.1" width="133.6" height="52.5" rx="19.1" class="wf-model"/>
+<text x="318.6" y="287.1" font-size="20" text-anchor="middle">Extract</text>
+<rect x="46.5" y="361.5" width="109.8" height="38.2" rx="7.2" class="wf-chip"/>
+<text x="101.4" y="387.3" font-size="20" text-anchor="middle">Match</text>
+<rect x="251.8" y="354.4" width="133.6" height="52.5" rx="3.6" class="wf-python"/>
+<text x="318.6" y="387.3" font-size="20" text-anchor="middle">Match</text>
+<line x1="318.6" y1="310.2" x2="318.6" y2="340.8" class="wf-flow"/>
+<path class="wf-head" d="M318.6 350.8L313.1 339.8L324.1 339.8Z"/>
+<rect x="310.2" y="319.5" width="16.7" height="12.4" rx="2.4" class="wf-fact"/>
+<rect x="46.5" y="461.8" width="109.8" height="38.2" rx="7.2" class="wf-chip"/>
+<text x="101.4" y="487.5" font-size="20" text-anchor="middle">Verify</text>
+<rect x="251.8" y="454.6" width="133.6" height="52.5" rx="19.1" class="wf-model"/>
+<text x="318.6" y="487.5" font-size="20" text-anchor="middle">Verify</text>
+<line x1="318.6" y1="410.5" x2="318.6" y2="441.0" class="wf-flow"/>
+<path class="wf-head" d="M318.6 451.0L313.1 440.0L324.1 440.0Z"/>
+<rect x="310.2" y="419.8" width="16.7" height="12.4" rx="2.4" class="wf-fact"/>
+<rect x="46.5" y="562.0" width="109.8" height="38.2" rx="7.2" class="wf-chip"/>
+<text x="101.4" y="587.8" font-size="20" text-anchor="middle">Decide</text>
+<rect x="251.8" y="554.8" width="133.6" height="52.5" rx="3.6" class="wf-python"/>
+<text x="318.6" y="587.8" font-size="20" text-anchor="middle">Decide</text>
+<line x1="318.6" y1="510.7" x2="318.6" y2="541.2" class="wf-flow"/>
+<path class="wf-head" d="M318.6 551.2L313.1 540.2L324.1 540.2Z"/>
+<rect x="310.2" y="520.0" width="16.7" height="12.4" rx="2.4" class="wf-fact"/>
+<rect x="2.4" y="662.2" width="415.2" height="71.6" rx="14.3" class="wf-group"/>
+<text x="21.5" y="706.4" font-size="21" text-anchor="start">Decision</text>
+<rect x="133.6" y="681.3" width="81.1" height="33.4" rx="16.7" class="wf-chip"/>
+<text x="174.2" y="704.7" font-size="20" text-anchor="middle">accept</text>
+<rect x="229.1" y="681.3" width="81.1" height="33.4" rx="16.7" class="wf-chip"/>
+<text x="269.7" y="704.7" font-size="20" text-anchor="middle">review</text>
+<rect x="324.5" y="681.3" width="81.1" height="33.4" rx="16.7" class="wf-chip"/>
+<text x="365.1" y="704.7" font-size="20" text-anchor="middle">reject</text>
+<line x1="174.2" y1="737.4" x2="174.2" y2="768.0" class="wf-flow"/>
+<path class="wf-head" d="M174.2 778.0L168.7 767.0L179.7 767.0Z"/>
+<rect x="165.9" y="746.7" width="16.7" height="12.4" rx="2.4" class="wf-fact"/>
+<rect x="133.6" y="781.5" width="81.1" height="57.3" rx="3.6" class="wf-table"/>
+<rect x="133.6" y="781.5" width="81.1" height="14.3" rx="3.6" class="wf-table_head"/>
+<rect x="167.7" y="810.2" width="47.1" height="14.3" rx="0.0" class="wf-fact"/>
+<line x1="133.6" y1="795.9" x2="214.8" y2="795.9" class="wf-rule"/>
+<line x1="133.6" y1="810.2" x2="214.8" y2="810.2" class="wf-rule"/>
+<line x1="133.6" y1="824.5" x2="214.8" y2="824.5" class="wf-rule"/>
+<line x1="167.7" y1="781.5" x2="167.7" y2="838.8" class="wf-rule"/>
+<rect x="133.6" y="781.5" width="81.1" height="57.3" rx="3.6" class="wf-outline"/>
+<text x="229.1" y="816.9" font-size="20" text-anchor="start">CRM</text>
+<rect x="2.4" y="865.1" width="31.0" height="19.1" rx="9.5" class="wf-model"/>
+<text x="45.3" y="881.8" font-size="20" text-anchor="start">Model call</text>
+<rect x="176.7" y="865.1" width="31.0" height="19.1" rx="2.4" class="wf-python"/>
+<text x="219.7" y="881.8" font-size="20" text-anchor="start">Python code</text>
+<rect x="2.4" y="898.5" width="31.0" height="19.1" rx="2.4" class="wf-fact"/>
+<text x="45.3" y="915.2" font-size="20" text-anchor="start">The fact being updated</text>
+</svg>
