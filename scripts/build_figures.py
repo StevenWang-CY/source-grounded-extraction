@@ -3,6 +3,11 @@
 Each figure is an SVG with its text kept as text and a small subset of STIX Two
 Text embedded, so it looks the same on every machine. Wide figures use a canvas
 1120 units across, and the narrow versions for phones use 420.
+
+A color stands for related things in every figure, as in the report. Green is the model: a
+model call in the workflow figure and the one-call workflows in the charts. Violet is Python
+code, and so the staged workflow. Orange is the new fact on its way into the CRM, and so an
+accepted case.
 """
 
 import base64
@@ -13,9 +18,10 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from workflow_drawing import DESCRIPTION, draw_narrow, draw_wide
 from workflow_drawing import NARROW as WORKFLOW_NARROW
 from workflow_drawing import WIDE as WORKFLOW_WIDE
-from workflow_drawing import draw_narrow, draw_wide
+from workflow_icons import ICON_GRID, ICON_STROKE, ICONS
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "results/analysis"
@@ -32,16 +38,15 @@ text{fill:#1f2328}
 .page{fill:#ffffff}
 .grid{stroke:#e3e7ee;stroke-width:1}
 .axis{stroke:#2b3138;stroke-width:1.2}
-.bar{stroke:#2b3138;stroke-width:1.1}
 .whisker{stroke:#1f2328;stroke-width:1.5}
-.direct{fill:#b7bdc8}
-.guided{fill:#e4e7ed}
-.partial{fill:#c5d9f4}
-.staged{fill:#3a7bd5}
-.accepted{fill:#1f2328}
-.invalid{fill:#9aa1ab}
-.held{fill:#ffffff}
-.answer-key{fill:url(#hatch)}
+.direct{fill:#008a17}
+.guided{fill:#00b894}
+.partial{fill:#c4baf3}
+.staged{fill:#6a4ce2}
+.accepted{fill:#e8762b}
+.invalid{fill:#c5cad3}
+.held{fill:#ffffff;stroke:#98a2ac;stroke-width:1.2}
+.answer-key{fill:url(#hatch);stroke:#656d76;stroke-width:1.1}
 .hatch-page{fill:#ffffff}
 .hatch-line{stroke:#656d76;stroke-width:1.6}
 @media (prefers-color-scheme:dark){
@@ -51,54 +56,70 @@ text{fill:#e6edf3}
 .page{fill:#0d1117}
 .grid{stroke:#2a3038}
 .axis{stroke:#d0d7de}
-.bar{stroke:#d0d7de}
 .whisker{stroke:#e6edf3}
-.direct{fill:#68717d}
-.guided{fill:#343b44}
-.partial{fill:#24405f}
-.staged{fill:#5b9bf0}
-.accepted{fill:#e6edf3}
-.invalid{fill:#6e7681}
-.held{fill:#0d1117}
+.partial{fill:#3f3673}
+.staged{fill:#9887ef}
+.invalid{fill:#59616c}
+.held{fill:#0d1117;stroke:#8b949e}
+.answer-key{stroke:#9198a1}
 .hatch-page{fill:#0d1117}
 .hatch-line{stroke:#9198a1}
 }
 """
 
 # The workflow figure's own classes. Green is a model call, lavender is Python code, and
-# orange is the fact.
+# orange is the fact. The dark theme turns the dark fills light, so white text turns dark.
 WORKFLOW_STYLE = """
+.wf-white{fill:#ffffff}
 .wf-panel{fill:#f3f5f7}
-.wf-group{fill:none;stroke:#5c6675;stroke-width:1.4;stroke-dasharray:6 5}
+.wf-tile{fill:#ffffff;stroke:#b9c0c9;stroke-width:1.2}
 .wf-model{fill:#bde2c8;stroke:#27334a;stroke-width:1.5}
-.wf-python{fill:#ede8f9;stroke:#27334a;stroke-width:1.5}
+.wf-python{fill:#e6dff8;stroke:#27334a;stroke-width:1.5}
+.wf-card{fill:#ffffff}
 .wf-chip{fill:#ffffff;stroke:#27334a;stroke-width:1.5}
-.wf-page{fill:#ffffff;stroke:#27334a;stroke-width:1.2}
-.wf-table{fill:#ffffff}
 .wf-table_head{fill:#e4e8ec}
-.wf-outline{fill:none;stroke:#27334a;stroke-width:1.2}
-.wf-fact{fill:#f2a765}
-.wf-ink_line{stroke:#98a2ac;stroke-width:1.4}
+.wf-outline{fill:none;stroke:#27334a;stroke-width:1.5}
+.wf-fact{fill:#f6c292}
+.wf-badge{fill:#27334a}
+.wf-chosen{fill:#27334a;stroke:#27334a;stroke-width:1.7}
+.wf-option{fill:#ffffff;stroke:#8a94a1;stroke-width:1.7}
 .wf-rule{stroke:#98a2ac;stroke-width:1.2}
-.wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4}
-.wf-head{fill:#8aa4c4}
+.wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4;stroke-linejoin:round}
+.wf-flow-head{fill:#8aa4c4}
+.wf-ghost{fill:none;stroke:#c3cedb;stroke-width:3.4;stroke-dasharray:5.3 4.3}
+.wf-ghost-head{fill:#c3cedb}
+.wf-icon{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wf-ink{stroke:#14181f}
+.wf-soft{stroke:#4a5361}
+.wf-good{stroke:#1e8e5a}
+.wf-bad{stroke:#c8402f}
 @media (prefers-color-scheme:dark){
+.wf-white{fill:#0d1117}
 .wf-panel{fill:#151a21}
-.wf-group{stroke:#8b949e}
+.wf-tile{fill:#0d1117;stroke:#3d444d}
 .wf-model{fill:#2d5341;stroke:#c9d1d9}
 .wf-python{fill:#392a55;stroke:#c9d1d9}
+.wf-card{fill:#0d1117}
 .wf-chip{fill:#0d1117;stroke:#c9d1d9}
-.wf-page{fill:#0d1117;stroke:#c9d1d9}
-.wf-table{fill:#0d1117}
 .wf-table_head{fill:#343b44}
 .wf-outline{stroke:#c9d1d9}
-.wf-fact{fill:#ef9a63}
-.wf-ink_line{stroke:#8b949e}
+.wf-fact{fill:#7b4a20}
+.wf-badge{fill:#c9d1d9}
+.wf-chosen{fill:#c9d1d9;stroke:#c9d1d9}
+.wf-option{fill:#0d1117;stroke:#8b949e}
 .wf-rule{stroke:#8b949e}
 .wf-flow{stroke:#506b8c}
-.wf-head{fill:#506b8c}
+.wf-flow-head{fill:#506b8c}
+.wf-ghost{stroke:#333d4b}
+.wf-ghost-head{fill:#333d4b}
+.wf-ink{stroke:#e6edf3}
+.wf-soft{stroke:#adb5bd}
+.wf-good{stroke:#3fb950}
+.wf-bad{stroke:#f85149}
 }
 """
+# The text class for each of the drawing's tones.
+WORKFLOW_TONES = {"ink": "", "soft": "soft", "mute": "mute", "white": "wf-white"}
 
 HATCH = (
     '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" '
@@ -226,12 +247,35 @@ class WorkflowPen:
         self.scale = width / size[0]
         self.figure = Figure(width, round(size[1] * self.scale), description, WORKFLOW_STYLE)
 
+    def add(self, part):
+        self.figure.parts.append(part)
+
     def rect(self, x, y, w, h, kind, radius=0):
         x, y, w, h, radius = (value * self.scale for value in (x, y, w, h, radius))
-        self.figure.parts.append(
+        self.add(
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{radius:.1f}" '
             f'class="wf-{kind}"/>'
         )
+
+    def strip(self, x, y, w, h, kind, radius, rounded_top):
+        """A fill whose top or bottom corners are round, for one end of a box."""
+        x, y, w, h, r = (value * self.scale for value in (x, y, w, h, radius))
+        near, far, turn = (y + h, y, r) if rounded_top else (y, y + h, -r)
+        self.add(
+            f'<path class="wf-{kind}" style="stroke:none" d="M{x:.1f} {near:.1f}V{far + turn:.1f}'
+            f"Q{x:.1f} {far:.1f} {x + r:.1f} {far:.1f}H{x + w - r:.1f}"
+            f'Q{x + w:.1f} {far:.1f} {x + w:.1f} {far + turn:.1f}V{near:.1f}Z"/>'
+        )
+
+    def top(self, x, y, w, h, kind, radius):
+        self.strip(x, y, w, h, kind, radius, True)
+
+    def bottom(self, x, y, w, h, kind, radius):
+        self.strip(x, y, w, h, kind, radius, False)
+
+    def circle(self, x, y, radius, kind):
+        x, y, radius = (value * self.scale for value in (x, y, radius))
+        self.add(f'<circle class="wf-{kind}" cx="{x:.1f}" cy="{y:.1f}" r="{radius:.1f}"/>')
 
     def line(self, x0, y0, x1, y1, kind):
         self.figure.line(*(value * self.scale for value in (x0, y0, x1, y1)), f"wf-{kind}")
@@ -239,15 +283,16 @@ class WorkflowPen:
     def flow(self, *points):
         """A line that carries the flow without ending in an arrowhead."""
         path = " ".join(f"{x * self.scale:.1f},{y * self.scale:.1f}" for x, y in points)
-        self.figure.parts.append(f'<polyline class="wf-flow" points="{path}"/>')
+        self.add(f'<polyline class="wf-flow" points="{path}"/>')
 
     def dot(self, x, y):
         """Where one flow splits in two."""
-        self.figure.parts.append(
-            f'<circle class="wf-head" cx="{x * self.scale:.1f}" cy="{y * self.scale:.1f}" r="4.8"/>'
+        self.add(
+            f'<circle class="wf-flow-head" cx="{x * self.scale:.1f}" cy="{y * self.scale:.1f}" '
+            'r="4.8"/>'
         )
 
-    def arrow(self, start, end):
+    def arrow(self, start, end, kind="flow"):
         """A straight arrow with a real shaft: at least two head lengths long."""
         (x0, y0), (x1, y1) = ((x * self.scale, y * self.scale) for x, y in (start, end))
         length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
@@ -256,46 +301,56 @@ class WorkflowPen:
         ux, uy = (x1 - x0) / length, (y1 - y0) / length
         bx, by = x1 - ux * self.head, y1 - uy * self.head
         half = self.head / 2
-        self.figure.line(x0, y0, bx + ux, by + uy, "wf-flow")
-        self.figure.parts.append(
-            f'<path class="wf-head" d="M{x1:.1f} {y1:.1f}L{bx - uy * half:.1f} {by + ux * half:.1f}'
-            f'L{bx + uy * half:.1f} {by - ux * half:.1f}Z"/>'
+        self.figure.line(x0, y0, bx + ux, by + uy, f"wf-{kind}")
+        self.add(
+            f'<path class="wf-{kind}-head" d="M{x1:.1f} {y1:.1f}L{bx - uy * half:.1f} '
+            f'{by + ux * half:.1f}L{bx + uy * half:.1f} {by - ux * half:.1f}Z"/>'
         )
 
-    def text(self, x, y, value, anchor="middle"):
-        self.figure.text(x * self.scale, y * self.scale, value, NAME, anchor)
+    def icon(self, name, x, y, size, tone):
+        """An icon from workflow_icons, `size` across, with its top left corner at (x, y)."""
+        grid = size / ICON_GRID
+        stroke = max(0.62, ICON_STROKE * grid) * self.scale
+        commands = []
+        for subpath in ICONS[name]:
+            for kind, *values in subpath:
+                points = [
+                    (x if index % 2 == 0 else y) + value * grid
+                    for index, value in enumerate(values)
+                ]
+                commands.append(kind + " ".join(f"{point * self.scale:.1f}" for point in points))
+        self.add(
+            f'<path class="wf-icon wf-{tone}" stroke-width="{stroke:.2f}" d="{"".join(commands)}"/>'
+        )
+
+    def text(self, x, y, value, anchor="middle", tone="ink"):
+        self.figure.text(x * self.scale, y * self.scale, value, NOTE, anchor, WORKFLOW_TONES[tone])
+
+    def digit(self, x, y, value):
+        """A step's number, in white on its badge."""
+        self.figure.text(x * self.scale, y * self.scale, value, 16, "middle", "wf-white")
 
     def title(self, x, y, name, note=None, anchor="start"):
         """A name at the label size, with an optional description after it as a note."""
-        x, y = x * self.scale, y * self.scale
-        self.figure.text(x, y, name, LABEL, anchor)
+        self.figure.text(x * self.scale, y * self.scale, name, LABEL, anchor)
         if note:
-            self.figure.text(
-                x + self.figure.measure(name, LABEL) + 12, y, note, NOTE, "start", "soft"
-            )
+            self.note(x + self.figure.measure(name, LABEL) / self.scale + 5, y, note)
 
     def note(self, x, y, value):
         """A description in the softer ink, starting at x."""
-        self.figure.text(x * self.scale, y * self.scale, value, NOTE, "start", "soft")
+        self.text(x, y, value, "start", "soft")
 
     def text_width(self, value):
-        return self.figure.measure(value, NAME) / self.scale
+        return self.figure.measure(value, NOTE) / self.scale
 
 
 def workflow_figures():
     """The two workflows, wide and narrow, from the drawing the report also uses."""
-    description = (
-        "The two workflows. A case holds a request for one fact, source documents, and CRM "
-        "records. Direct asks one model call to extract, match, verify, and decide. Staged does "
-        "the same four steps one after another: extract is a model call, match is Python code, "
-        "verify is a model call, and decide is Python code. Both end in a decision of accept, "
-        "review, or reject, and only accept writes the fact to the CRM."
-    )
     for name, size, width, draw in (
         ("fig-workflows.svg", WORKFLOW_WIDE, WIDE, draw_wide),
         ("fig-workflows-narrow.svg", WORKFLOW_NARROW, NARROW, draw_narrow),
     ):
-        pen = WorkflowPen(size, width, description)
+        pen = WorkflowPen(size, width, DESCRIPTION)
         draw(pen)
         pen.figure.save(name)
 

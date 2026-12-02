@@ -10,14 +10,24 @@ simulated in memory.
 
 <picture>
   <source media="(max-width: 767px)" srcset="../assets/fig-workflows-narrow.svg">
-  <img src="../assets/fig-workflows.svg" width="100%" alt="The two workflows. A case holds a request for one fact, source documents, and CRM records. Direct asks one model call to extract, match, verify, and decide. Staged does the same four steps one after another: extract is a model call, match is Python code, verify is a model call, and decide is Python code. Both end in a decision of accept, review, or reject, and only accept writes the fact to the CRM.">
+  <img src="../assets/fig-workflows.svg" width="100%" alt="One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. It accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.">
 </picture>
 
 Both workflows take a case through the same four steps: extract the fact, match it to a CRM
 record, verify the evidence, and decide. They get the same extraction instructions and the same
 update policy. Direct is asked to follow the policy in its one response, and staged applies it
-in Python. In staged, the extractor reads only the sources. The verifier reads the sources, the
-candidate, and the match. Matching and the decision rules also read the CRM.
+in Python. In staged, the extractor reads the request and the sources. The verifier reads the
+request, the sources, the candidate, and the match. Neither model call sees the CRM records.
+Matching reads the CRM, and the decision rules read all of it. The request also carries the
+as-of date and whether the task asks for a current fact or a historical one.
+
+The figure follows test case `scenario-05-3` as it ran in `results/test`. Its source reports a
+role that is older than the one in the CRM, so the answer key says to reject the update. Both
+workflows extracted the same fact and matched the same record. Direct accepted the update, which
+replaced the newer role. Staged rejected it when the decision rules compared the two dates. The
+figure quotes the sentence that states the fact. Direct quoted exactly those words, and staged
+quoted the whole source. `tests/test_figure.py` checks every value in the figure against the
+saved run, and `scripts/demo.py` prints the same case.
 
 Splitting a task into chained steps with visible results comes from Wu et al. [1], and Khot
 et al. [2] show that a step can be ordinary code instead of a model.
@@ -144,6 +154,25 @@ differences. The interval for a paired difference is a normal approximation. Kap
 argue that agent evaluations should look beyond accuracy and work out where a gain comes from,
 which is why the analysis also scores parts of the workflow separately.
 
+## Figures
+
+`scripts/workflow_drawing.py` draws the workflow figure once, and the report and the README
+each render it with their own font. `scripts/report_figures.py` draws the report's charts and
+`scripts/build_figures.py` draws the README's. A color stands for related things in all of them.
+
+| Color | Workflow figure | Charts |
+| --- | --- | --- |
+| Green | A model call | The one-call workflows: direct, and guided direct in a lighter green |
+| Violet | Python code | The staged workflow, where Python matches and decides |
+| Light violet | | A workflow in between: Python matches and decides on an extracted fact, with no verifier |
+| Orange | The new fact, from the quoted sentence to the CRM value | A review/reject case that was accepted, so its fact was written |
+| Gray, white, hatching | | An invalid response, a case that was held back, and the run that uses the answer key's candidate |
+
+The green, the lighter green, and the violet stay distinct under simulated red-green color
+blindness. In the report's charts each workflow also keeps its own marker, so they read in a
+grayscale print. The icons in the workflow figure come from [Lucide](https://lucide.dev) (ISC
+license) and are stored as outlines in `scripts/workflow_icons.py`.
+
 ## Code layout
 
 | Module | What it does |
@@ -157,6 +186,7 @@ which is why the analysis also scores parts of the workflow separately.
 | `evaluation.py`, `reporting.py` | Scoring saved runs and writing their reports |
 | `variants.py`, `stats.py` | Rescoring parts of the workflow, intervals, and paired tests |
 | `tests/test_regressions.py` | The confirmed failures, replayed through workflows 3 and 4 |
+| `tests/test_figure.py` | The workflow figure's example case, checked against the saved test run |
 | `data.py` | Dataset checks and the grouped split |
 | `cli.py` | The `crm-study` commands |
 

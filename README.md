@@ -10,12 +10,15 @@ updates more reliable, so I compared two workflows that use the same small local
 
 <picture>
   <source media="(max-width: 767px)" srcset="assets/fig-workflows-narrow.svg">
-  <img src="assets/fig-workflows.svg" width="100%" alt="The two workflows. A case holds a request for one fact, source documents, and CRM records. Direct asks one model call to extract, match, verify, and decide. Staged does the same four steps one after another: extract is a model call, match is Python code, verify is a model call, and decide is Python code. Both end in a decision of accept, review, or reject, and only accept writes the fact to the CRM.">
+  <img src="assets/fig-workflows.svg" width="100%" alt="One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. It accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.">
 </picture>
 
 Direct asks the model for the fact, the match, and the decision in one response. Staged asks
 the model only to extract the fact and to verify the evidence, and does the matching and the
-decision in Python.
+decision in Python. The figure follows one test case in which the source reports a role that
+is older than the one already in the CRM, so the update should be rejected. Both workflows
+extracted the same fact and matched the same record. Direct accepted the update, and staged
+rejected it when the Python rules compared the two dates.
 
 The [final report](reports/EAS_0099_Final_Report.pdf) has the full results and references. The
 earlier [progress update](reports/EAS_0099_Progress_Update.pdf) covers the development cases.
@@ -81,7 +84,7 @@ You need Python 3.11 or later. None of this needs the model.
 python3 -m venv .venv
 .venv/bin/pip install -e '.[dev,report]'
 .venv/bin/pytest -q
-.venv/bin/python scripts/demo.py           # one saved test case through both workflows
+.venv/bin/python scripts/demo.py           # the case in the figure above, from the saved test run
 .venv/bin/python scripts/analyze.py        # rebuild the analysis tables
 .venv/bin/python scripts/build_figures.py  # rebuild the figures above
 .venv/bin/python scripts/build_report.py   # rebuild the final report
@@ -111,7 +114,7 @@ The [experiments page](docs/experiments.md) lists every saved run and how to rep
 | --- | --- |
 | `src/crm_study/` | The workflows, matching, decision rules, scoring, and the `crm-study` command |
 | `scripts/` | Dataset build, experiment runner, analysis, figures, report, and demo |
-| `tests/` | Tests for the rules, the CRM writer, and the scoring, and the regression tests |
+| `tests/` | Tests for the rules, the CRM writer, the scoring, and the figure's example, plus the regression tests |
 | `data/` | Cases, answer keys, and the selected FewRel records ([notes](docs/dataset.md)) |
 | `results/` | Saved runs and the analysis built from them ([guide](results/README.md)) |
 | `configs/`, `docs/` | The run settings, and the [design](docs/design.md), [dataset](docs/dataset.md), and [experiment](docs/experiments.md) notes |
@@ -124,6 +127,7 @@ The [experiments page](docs/experiments.md) lists every saved run and how to rep
 | [FewRel 1.0](https://github.com/thunlp/FewRel) (MIT license) | 90 public passages | [Han et al., EMNLP 2018](https://aclanthology.org/D18-1514/) |
 | [Qwen3, 4-bit](https://huggingface.co/mlx-community/Qwen3-4B-4bit) (Apache 2.0) | The model in both workflows, in four sizes | [Yang et al., 2025](https://arxiv.org/abs/2505.09388) |
 | [MLX and mlx-lm](https://github.com/ml-explore/mlx-lm) (MIT license) | Running the models on Apple silicon | [Hannun et al., 2023](https://github.com/ml-explore/mlx) |
+| [Lucide](https://lucide.dev) icons (ISC license) | The small icons in the workflow figure | [`scripts/workflow_icons.py`](scripts/workflow_icons.py) |
 
 The other 108 cases, the simulated CRM records, the permission labels, and the answer keys were
 written for this project.

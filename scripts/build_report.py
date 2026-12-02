@@ -630,6 +630,8 @@ def main():
         wrong = sum(len(g["wrong"]) for g in a["staged_failures"].values())
         assert a["wrong_writes_verifier_called_supported"] == wrong
     conflict = kinds["Sources that disagree"]
+    # The caption of the last figure says that the workflow figure's case is one of these.
+    assert kinds["Older than the CRM fact"]["cases"] == 4
     assert conflict["cases"] == 4 and conflict["Staged"]["accepted"] == 3
     assert [name for name, k in kinds.items() if k["Staged"].get("accepted")] == [
         "Sources that disagree"
@@ -688,8 +690,8 @@ def main():
             "Second test set, four model sizes",
             "Only with the guided prompt too. Guided direct with Qwen3-14B accepted "
             f"{guided_unsafe[3]} of 28 review/reject cases and wrote {guided_useful[3]} useful updates "
-            f"(staged with the same model: {large['main']['staged']['unsafe_accepted']['count']} and "
-            f"{large['main']['staged']['useful_coverage']['count']}).",
+            f"(staged with the same model accepted {large['main']['staged']['unsafe_accepted']['count']} "
+            f"and wrote {large['main']['staged']['useful_coverage']['count']}).",
         ],
         [
             "6",
@@ -731,20 +733,25 @@ def main():
         ),
         p("Workflows", "section"),
         p(
-            f"{fig('workflows')} shows the two workflows, which I call direct and staged. A case is a request "
-            "for one fact with its source documents and the CRM records. Both workflows take a case through "
-            "the same four steps. They extract the fact, match it to a CRM record, verify the evidence, and "
-            "decide. Both use the same small local model, extraction instructions, and update policy, and in "
-            "both only an accept decision writes to the CRM. Direct asks the model to do all four steps in "
-            "one response. Staged asks the model only to extract the fact, which I call the candidate, and to "
-            "verify the evidence. Python does the matching and the decision, and each step passes on the "
-            "candidate with its result."
+            f"{fig('workflows')} follows one test case through the two workflows, which I call direct and "
+            "staged. A case is a request for one fact with its source documents and the CRM records. Both "
+            "workflows take a case through the same four steps. They extract the fact, match it to a CRM "
+            "record, verify the evidence, and decide. Both use the same small local model, extraction "
+            "instructions, and update policy, and in both only an accept decision writes to the CRM. Direct "
+            "asks the model to do all four steps in one response. Staged asks the model only to extract the "
+            "fact, which I call the candidate, and to verify the evidence. Python does the matching and the "
+            "decision, and each step passes on the candidate with its result. The two model calls in staged "
+            "read the request and the sources but never the CRM records. Matching reads the CRM, and the "
+            "decision rules read everything."
         ),
         figure(
             workflow_figure(normal, bold),
-            f"<b>{fig('workflows')}.</b> The two workflows. Both take a case through the same four steps to a "
-            "decision, and only accept writes the fact to the CRM. Direct asks one model call to do all four "
-            "steps. Staged splits them between the model and Python code.",
+            f"<b>{fig('workflows')}.</b> One test case in both workflows. The source reports a role that is "
+            "older than the one in the CRM, so the update should be rejected. Both workflows extracted the "
+            "same fact and matched the same record. Direct then accepted the update, which replaced the "
+            "newer role. Staged compared the two dates in Python and rejected it. In staged, the lines show "
+            "which parts of the case each step reads. A filled dot or a dark row marks the result this case "
+            "got, and the faint arrow means that nothing was written.",
         ),
         p(
             "I based the staged design on earlier work. Wu et al. [3] split a task into chained steps with "
@@ -789,6 +796,16 @@ def main():
             "starts from a fresh copy of the CRM, and the model never sees the answer keys."
         ),
         p(
+            f"<b>Experiments.</b> Each experiment asks one question ({tab('experiments')}). Experiment 1 is the "
+            "comparison planned in my proposal. Experiments 2 and 3 look inside the staged workflow. "
+            "Experiments 4 and 5 give the one-call workflow a better prompt, which I call guided direct, and "
+            "a larger model. Experiment 6 puts the two test sets together."
+        ),
+        captioned(
+            f"<b>{tab('experiments')}.</b> The six experiments, with the question each one asks and its result.",
+            table(experiments, [14, 122, 86, 246], text_columns=(1, 2, 3)),
+        ),
+        p(
             "<b>Measures.</b> <i>Correct writes / accept decisions</i> is the share of accept decisions that save "
             "the correct value in the CRM. <i>Useful updates written</i> counts correct writes among the 38 cases "
             "with a valid update. <i>Review/reject cases accepted</i> counts accept decisions among the 28 cases "
@@ -796,16 +813,6 @@ def main():
             "reject decisions, and an invalid response counts as wrong. <i>Invalid responses</i> fail validation "
             "and write nothing. I give 95% Wilson intervals [20] for rates. For paired comparisons I use an "
             "exact McNemar test [21] and a normal-approximation interval for the difference."
-        ),
-        p(
-            f"<b>Experiments.</b> Each experiment asks one question ({tab('experiments')}). Experiment 1 is the "
-            "comparison planned in my proposal. Experiments 2 and 3 look inside the staged workflow. "
-            "Experiments 4 and 5 give the one-call workflow a better prompt and a larger model. Experiment 6 "
-            "puts the two test sets together."
-        ),
-        captioned(
-            f"<b>{tab('experiments')}.</b> The six experiments, with the question each one asks and its result.",
-            table(experiments, [14, 122, 86, 246], text_columns=(1, 2, 3)),
         ),
         p("Experiment 1. Direct and staged on the held-out test set", "section"),
         p(
@@ -873,7 +880,7 @@ def main():
         p("Experiment 2. What each stage contributes", "section"),
         p(
             "An overall accuracy number can hide where a gain comes from [22], so I rescored parts of the "
-            f"workflow separately ({tab('stages')}). “Python steps” means matching and the decision rules. The "
+            f"workflow separately ({tab('stages')}). In the table, “Python steps” means matching and the decision rules. The "
             "first four rows use only the saved responses. The last row uses the answer key's candidate, so I "
             "can see how the later steps do without extraction errors."
         ),
@@ -912,11 +919,6 @@ def main():
             f"and missed {test_missed} other useful updates. The saved traces sort into five groups "
             f"({tab('failures')})."
         ),
-        captioned(
-            f"<b>{tab('failures')}.</b> All {test_wrong + test_missed} staged failures on the test set, grouped "
-            "by cause. Wrong writes are accept decisions without a correct write.",
-            table(failures, [128, 36, 42, 196, 66], text_columns=(0, 3, 4)),
-        ),
         p(
             "I then made four fixes to the Python stages. (1) An effective date is kept only when the cited "
             "source writes it in full, and otherwise it is stored as unknown. (2) An organization written as the "
@@ -930,9 +932,15 @@ def main():
             "saved model responses through both versions. With the fixes, eight of them write the expected "
             "fact, two longer names now go to review, and two are still open."
         ),
+        captioned(
+            f"<b>{tab('failures')}.</b> All {test_wrong + test_missed} staged failures on the test set, grouped "
+            "by cause. Wrong writes are accept decisions without a correct write.",
+            table(failures, [128, 36, 42, 196, 66], text_columns=(0, 3, 4)),
+        ),
         p(
-            f"{tab('fixes')} shows staged before and after the fixes. They were written from the development "
-            "and test cases, so those rows only show that the fixes do what they were meant to do. The second test set is the fair check. "
+            f"{tab('fixes')} shows staged before and after the fixes. I wrote the fixes from the development "
+            "and test cases, so those rows only show that they do what they were meant to do. The second "
+            "test set is the fair check. "
             f"There the fixes raised correct writes from {fix_second['before']['correct']} "
             f"to {fix_second['after']['correct']} of 38 and cut accept decisions without a correct write from "
             f"{fix_second['before']['accepted'] - fix_second['before']['correct']} to "
@@ -1000,7 +1008,8 @@ def main():
         figure(
             kinds_figure(kinds, list(pool), normal, bold),
             f"<b>{fig('kinds')}.</b> Every review/reject case in the two test sets, one square per case, by "
-            "kind of case and workflow.",
+            f"kind of case and workflow. The case in {fig('workflows')} is one of the four that are older "
+            "than the CRM fact.",
         ),
         p(
             "I say that a workflow holds a case back when it sends it to review or rejects it. Direct never "
@@ -1085,7 +1094,9 @@ def main():
         ),
         p(
             "The code, data, saved runs, regression tests, and detailed tables are in my repository at "
-            f"{link('https://' + REPOSITORY, REPOSITORY)}, which also has a short demonstration."
+            f"{link('https://' + REPOSITORY, REPOSITORY)}, which also has a short demonstration. The icons "
+            f"in {fig('workflows')} come from Lucide ({link('https://lucide.dev', 'lucide.dev')}), under the "
+            "ISC license."
         ),
         p("References", "section"),
         *(

@@ -1,208 +1,392 @@
 """The workflow figure, drawn once and rendered twice: in the report and in the README.
 
-Each function draws on a pen whose y axis points down. A pen offers rect, line, flow, dot,
-arrow, text, title, note, and text_width, and maps the style names used here to its own colors. Three hues
-carry meaning: one for a model call, one for Python code, and one for the fact, which is
-marked where a source states it, where it passes between steps, and where the CRM stores it.
+The figure follows one real test case through both workflows. Each function draws on a pen
+whose y axis points down. A pen offers rect, top, bottom, circle, line, flow, dot, arrow,
+icon, text, title, note, digit, and text_width, and maps the style names used here to its own
+colors. Three hues carry meaning: one for a model call, one for Python code, and one for the
+fact, which is marked where the source states it, where a step extracts it, and where the
+CRM stores it.
 """
 
 STEPS = (("Extract", "model"), ("Match", "python"), ("Verify", "model"), ("Decide", "python"))
 DECISIONS = ("accept", "review", "reject")
-KEY = (
-    ("model", "Model call", 4),
-    ("python", "Python code", 1),
-    ("fact", "The fact being updated", 1),
+MATCHES = ("matched", "ambiguous", "new")
+SUPPORT = ("supported", "uncertain", "contradicted")
+# Test case scenario-05-3 as it ran in results/test. tests/test_figure.py checks every value
+# against the saved run. The quote is the sentence that states the fact: direct quoted exactly
+# these words, and staged quoted the whole source, which contains them. Each check has an
+# icon, a name, and whether the case passed it.
+EXAMPLE = {
+    "case": "scenario-05-3",
+    "request": ("Role update for", "Lorenzo Mensah"),
+    "quote": ("Lorenzo Mensah took up the COO post", "on September 12, 2025."),
+    "quote_narrow": ("Lorenzo Mensah took up", "the COO post on", "September 12, 2025."),
+    "subject": "Lorenzo Mensah",
+    "crm": ("CEO", "2026-10-01"),
+    "candidate": ("COO", "2025-09-12"),
+    "match": "matched",
+    "support": "supported",
+    "checks": (
+        ("quote", "source and quote", True),
+        ("crm", "one record", True),
+        ("verify", "supported", True),
+        ("date", "newer than CRM", False),
+    ),
+    # Each workflow's decision, whether it was the right one, and what it did to the CRM.
+    "direct": ("accept", False, "the older role replaced the newer one"),
+    "staged": ("reject", True, "the CRM keeps the newer role"),
+}
+# What the figure shows, for a reader who cannot see it. The README and the design memo use
+# the same words as their alt text.
+DESCRIPTION = (
+    "One test case followed through the two workflows. The case has a request for the role of "
+    "Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, "
+    "2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call "
+    "to extract, match, verify, and decide. It accepted the update, so the older role replaced "
+    "the newer one. Staged runs the same four steps one after another. Extract is a model call "
+    "that reads the request and the source. Match is Python code that reads the CRM and found "
+    "one record. Verify is a model call that reads the request and the source and found the "
+    "evidence supported. Decide is Python code that reads all of it. Its checks passed for the "
+    "source and the quote, the single record, and the support, and failed because the role is "
+    "not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer "
+    "role."
 )
-WIDE = (468, 130)
-NARROW = (176, 392)
-PAGE_W, PAGE_H, TABLE_W, TABLE_ROW = 17, 22, 34, 6
-# A text baseline this far below a box's middle centers 8 pt text in the box.
+KEY = (("model", "Model call", 5), ("python", "Python code", 1.5))
+FACT, RESULT = "The new fact from the source", "The result in this case"
+WIDE = (468, 256)
+NARROW = (176, 719)
+# The height of a staged step's card and of one row of text inside it.
+CARD_H, ROW = 62, 10.2
+# A text baseline this far below a row's middle centers 8 pt text in the row.
 DROP = 2.8
-# How far from the case the line into the two workflows splits.
-JOINT = 8
+ICON = 8.4
+# The space between two boxes that an arrow joins, and how far the arrow stops short of each.
+GAP, CLEAR = 12.5, 1.5
 
 
-def pages(pen, x, y):
-    """The source documents: two small pages, with the quoted evidence marked on the front one."""
-    pen.rect(x, y, PAGE_W, PAGE_H, "page", 1.5)
-    x, y = x + 5, y + 4
-    pen.rect(x, y, PAGE_W, PAGE_H, "page", 1.5)
-    for index in range(5):
-        top = y + 4 + index * 3.3
-        if index == 2:
-            pen.rect(x + 2.5, top - 1.1, PAGE_W - 6.5, 2.4, "fact", 0.6)
-        else:
-            pen.line(x + 2.5, top, x + PAGE_W - (2.5 if index % 2 else 5.5), top, "ink_line")
+def field(pen, x, y, icon, value, tone="ink"):
+    """One value after the icon that names its kind. `y` is the middle of the row."""
+    pen.icon(icon, x, y - ICON / 2, ICON, "soft")
+    pen.text(x + ICON + 3.2, y + DROP, value, "start", tone)
+    return x + ICON + 3.2 + pen.text_width(value)
 
 
-def table(pen, x, y, written=False):
-    """The CRM: a small table of records. `written` marks the value that was just saved."""
-    split = x + TABLE_W * 0.42
-    pen.rect(x, y, TABLE_W, TABLE_ROW * 4, "table", 1.5)
-    pen.rect(x, y, TABLE_W, TABLE_ROW, "table_head", 1.5)
-    if written:
-        pen.rect(split, y + TABLE_ROW * 2, x + TABLE_W - split, TABLE_ROW, "fact", 0)
-    for index in range(1, 4):
-        pen.line(x, y + TABLE_ROW * index, x + TABLE_W, y + TABLE_ROW * index, "rule")
-    pen.line(split, y, split, y + TABLE_ROW * 4, "rule")
-    pen.rect(x, y, TABLE_W, TABLE_ROW * 4, "outline", 1.5)
+def radio(pen, x, y, label, chosen):
+    """One of a step's possible results. The one the example case got is filled."""
+    pen.circle(x + 3, y, 2.5, "chosen" if chosen else "option")
+    pen.text(x + 9.5, y + DROP, label, "start", "ink" if chosen else "mute")
 
 
-def labeled(pen, x, y, w, h, name, kind, radius):
-    """A box with its name centered inside. A name that does not fit is refused."""
-    assert pen.text_width(name) <= w - 6, f"{name!r} does not fit its box"
-    pen.rect(x, y, w, h, kind, radius)
-    pen.text(x + w / 2, y + h / 2 + DROP, name)
+def card(pen, x, y, w, number, name, owner):
+    """A staged step's box: its number, its name, and who runs it. Returns the first row's middle.
 
-
-def step(pen, x, y, w, h, name, owner):
-    """One step that runs on its own. A model call is rounded and Python code is square."""
-    labeled(pen, x, y, w, h, name, owner, 8 if owner == "model" else 1.5)
-
-
-def chip(pen, x, y, w, h, name, radius):
-    labeled(pen, x, y, w, h, name, "chip", radius)
-
-
-def carry(pen, start, end):
-    """An arrow that carries the fact from one step to the next."""
-    pen.arrow(start, end)
-    (x0, y0), (x1, y1) = start, end
-    length = max(abs(x1 - x0), abs(y1 - y0))
-    x = (x0 + x1) / 2 - 2 * (x1 - x0) / length
-    y = (y0 + y1) / 2 - 2 * (y1 - y0) / length
-    pen.rect(x - 3.5, y - 2.6, 7, 5.2, "fact", 1)
-
-
-def fork(pen, start, first, second):
-    """One line out of the case that splits at a dot into an arrow for each workflow.
-
-    The case as a whole feeds both workflows, so neither arrow starts beside one of its parts.
+    A model call has round corners and Python code has square ones, so the two also differ
+    in a grayscale print.
     """
-    (x0, y0), (x1, y1), (x2, y2) = start, first, second
-    if y1 == y2:
-        joint, turns = (x0, y0 + JOINT), ((x1, y0 + JOINT), (x2, y0 + JOINT))
+    radius, head = (6 if owner == "model" else 1.5), 15
+    pen.rect(x, y, w, CARD_H, "card", radius)
+    pen.top(x, y, w, head, owner, radius)
+    pen.rect(x, y, w, CARD_H, "outline", radius)
+    pen.circle(x + 9, y + head / 2, 4.6, "badge")
+    pen.digit(x + 9, y + head / 2 + 2.5, str(number))
+    pen.text(x + 17, y + head / 2 + DROP, name, "start")
+    pen.icon(owner, x + w - 14.5, y + head / 2 - 4.8, 9.6, "ink")
+    return y + head + 3.4 + ROW / 2
+
+
+def step(pen, x, y, w, number, name, owner):
+    """A staged step with the result it returned for the example case."""
+    e = EXAMPLE
+    first = card(pen, x, y, w, number, name, owner)
+    rows = [first + ROW * index for index in range(4)]
+    room = x + w - 3
+    if name == "Extract":
+        pen.rect(x + 3, rows[1] - ROW / 2, min(w, 74) - 6, ROW * 2, "fact", 1.5)
+        fields = ("person", e["subject"]), ("role", e["candidate"][0]), ("date", e["candidate"][1])
+        for row, (icon, value) in zip(rows, (*fields, ("quote", "exact quote"))):
+            assert field(pen, x + 5, row, icon, value) <= room, f"{value!r} does not fit"
+    elif name in ("Match", "Verify"):
+        icon, title, options, chosen = {
+            "Match": ("crm", "CRM record", MATCHES, e["match"]),
+            "Verify": ("verify", "evidence", SUPPORT, e["support"]),
+        }[name]
+        assert field(pen, x + 5, rows[0], icon, title, "soft") <= room, f"{title!r} does not fit"
+        for row, label in zip(rows[1:], options):
+            assert x + 15.5 + pen.text_width(label) <= room, f"{label!r} does not fit"
+            radio(pen, x + 6, row, label, label == chosen)
     else:
-        joint, turns = (x0 + JOINT, y0), ((x0 + JOINT, y1), (x0 + JOINT, y2))
-    pen.flow(start, joint)
-    pen.flow(*turns)
-    pen.dot(*joint)
-    pen.arrow(turns[0], first)
-    pen.arrow(turns[1], second)
+        for row, (icon, label, passed) in zip(rows, e["checks"]):
+            assert field(pen, x + 5, row, icon, label) <= x + w - 15, f"{label!r} does not fit"
+            mark, tone = ("pass", "good") if passed else ("fail", "bad")
+            pen.icon(mark, x + w - 12.5, row - 4, 8, tone)
 
 
-def key(pen, x, y, entries=KEY):
-    for kind, name, radius in entries:
-        pen.rect(x, y - 7, 13, 8, kind, radius)
-        pen.text(x + 18, y, name, anchor="start")
-        x += 18 + pen.text_width(name) + 18
+def selector(pen, x, y, w, chosen):
+    """The decision: the three possible ones, with the example case's filled. Returns accept's middle."""
+    row, last = 12, len(DECISIONS) - 1
+    pen.rect(x, y, w, row * 3, "card", 4)
+    for index, name in enumerate(DECISIONS):
+        top = y + index * row
+        if name == chosen:
+            shape = pen.top if index == 0 else pen.bottom if index == last else pen.rect
+            shape(x, top, w, row, "chosen", 4 if index in (0, last) else 0)
+        elif index and DECISIONS[index - 1] != chosen:
+            pen.line(x, top, x + w, top, "rule")
+        tone = "white" if name == chosen else "soft"
+        pen.text(x + w / 2, top + row / 2 + DROP, name, "middle", tone)
+    pen.rect(x, y, w, row * 3, "outline", 4)
+    return y + row / 2
+
+
+def crm_table(pen, x, y, w, role, date, written):
+    """The CRM record's role and its date after a workflow ran. `written` marks a new value."""
+    head, body = 11, 2 * ROW + 1
+    pen.rect(x, y, w, head + body, "card", 2)
+    pen.top(x, y, w, head, "table_head", 2)
+    if written:
+        pen.bottom(x, y + head, w, body, "fact", 2)
+    pen.line(x, y + head, x + w, y + head, "rule")
+    pen.rect(x, y, w, head + body, "outline", 2)
+    pen.icon("crm", x + w / 2 - 12.5, y + 1.7, 7.6, "soft")
+    pen.text(x + w / 2 + 5.5, y + head / 2 + DROP, "CRM", "middle", "soft")
+    pen.text(x + w / 2, y + head + ROW / 2 + DROP + 0.4, role)
+    pen.text(x + w / 2, y + head + ROW * 1.5 + DROP + 0.2, date)
+
+
+def outcome(pen, x, y, name):
+    """A workflow's decision for the example case and the CRM record after it.
+
+    Only accept writes to the CRM, so its arrow is faint when the decision was another one.
+    """
+    decision = EXAMPLE[name][0]
+    width, table_w = 40, 43
+    accept = selector(pen, x, y, width, decision)
+    table_x = x + width + GAP
+    kind = "flow" if decision == "accept" else "ghost"
+    pen.arrow((x + width + CLEAR, accept), (table_x - CLEAR, accept), kind)
+    written = decision == "accept"
+    crm_table(pen, table_x, y + 0.5, table_w, *EXAMPLE["candidate" if written else "crm"], written)
+    return table_x + table_w
+
+
+def verdict(pen, x, y, name):
+    """What a workflow's decision did to the CRM in the example case, ending at x."""
+    _, right, words = EXAMPLE[name]
+    mark, tone = ("right", "good") if right else ("wrong", "bad")
+    pen.icon(mark, x - pen.text_width(words) - 12.5, y - 7.6, 9.4, tone)
+    pen.text(x, y, words, "end", "soft")
+
+
+def tile(pen, x, y, w, h, icon, label, cell):
+    """One part of the case: its icon and name, with room beside them for the real content."""
+    assert pen.text_width(label) <= cell - 4, f"{label!r} does not fit its cell"
+    pen.rect(x, y, w, h, "tile", 4)
+    pen.icon(icon, x + cell / 2 - 5.5, y + h / 2 - 10.9, 11, "ink")
+    pen.text(x + cell / 2, y + h / 2 + 9.7, label, "middle", "soft")
+    return x + cell
+
+
+def quotation(pen, x, y, lines, pitch):
+    """The sentence the source states, marked the way a highlighter would mark it."""
+    for index, line in enumerate(lines):
+        middle = y + index * pitch
+        pen.rect(x + 1, middle - 4.9, pen.text_width(line) + 5, 9.8, "fact", 1.2)
+        pen.text(x + 3.5, middle + DROP, line, "start")
+
+
+def record(pen, x, first, second):
+    """The CRM record as the case gives it: the person, the role, and the role's date."""
+    field(pen, x, first, "person", EXAMPLE["subject"])
+    after = field(pen, x, second, "role", EXAMPLE["crm"][0])
+    return field(pen, after + 8, second, "date", EXAMPLE["crm"][1])
+
+
+def key_kinds(pen, x, y):
+    """Who runs a step: the model or Python code."""
+    for kind, name, radius in KEY:
+        pen.rect(x, y - 8.4, 15, 11, kind, radius)
+        pen.icon(kind, x + 3.4, y - 7, 8.2, "ink")
+        pen.text(x + 20, y, name, "start")
+        x += 20 + pen.text_width(name) + 16
+    return x
+
+
+def key_fact(pen, x, y):
+    pen.rect(x, y - 7.2, 13, 8.6, "fact", 1.5)
+    pen.text(x + 18, y, FACT, "start")
+    return x + 18 + pen.text_width(FACT) + 16
+
+
+def key_result(pen, x, y):
+    pen.circle(x + 3, y - 2.9, 2.5, "chosen")
+    pen.text(x + 9.5, y, RESULT, "start")
 
 
 def draw_wide(pen):
-    """Both workflows between the case on the left and the decision on the right."""
-    margin, side, gap, box = 1, 46, 26, 46
-    lane, second = 52, 60
-    bottom = second + lane
-    xs = [margin + side + gap + index * (box + gap) for index in range(4)]
-    left, right = xs[0], xs[3] + box
-    panel_x, panel_w = left - gap / 2, right - left + gap
-    rows = (33, second + 33)
-    decide_x = right + gap
-    crm_x = decide_x + side + gap
+    """One test case through both workflows: the case on top, then direct, then staged."""
+    width = WIDE[0]
+    e = EXAMPLE
+    trunk, lane_x = 6, 13
+    widths = (74, 62, 63, 88)
+    xs = [28]
+    for w in widths[:-1]:
+        xs.append(xs[-1] + w + GAP)
+    mids = [x + w / 2 for x, w in zip(xs, widths)]
+    right = xs[-1] + widths[-1]
+    outcome_x = right + GAP
 
-    # The case: the source documents and the CRM records.
-    pen.rect(margin, 0.5, side, bottom - 1, "group", 6)
-    middle = margin + side / 2
-    pen.title(middle, 12, "Case", anchor="middle")
-    pages(pen, middle - (PAGE_W + 5) / 2, 20)
-    pen.text(middle, 56, "Sources")
-    table(pen, middle - TABLE_W / 2, 67)
-    pen.text(middle, 102, "CRM")
+    # The case: the request, the source with its quoted sentence, and the CRM record.
+    case_h = 50
+    pen.rect(0, 0, width, case_h, "panel", 7)
+    pen.title(9, 11.5, "Case", "what both workflows are given")
+    top, h = 16, 28.5
+    first, second = top + 9.6, top + 20.2
+    x = tile(pen, 8, top, 104, h, "request", "Request", 37)
+    for y, line in zip((first, second), e["request"]):
+        pen.text(x + 2, y + DROP, line, "start")
+    x = tile(pen, 119, top, 191, h, "source", "Source", 35)
+    quotation(pen, x, first, e["quote"], second - first)
+    x = tile(pen, 317, top, 143, h, "crm", "CRM record", 49)
+    assert record(pen, x + 3, first, second) <= 317 + 143 - 4, "The CRM record does not fit"
 
-    # Direct: one model call that holds all four steps.
-    pen.rect(panel_x, 0, panel_w, lane, "panel", 7)
-    pen.title(panel_x + 9, 12, "Direct", "one model call")
-    pen.rect(left, rows[0] - 13, right - left, 26, "model", 8)
-    for x, (name, _) in zip(xs, STEPS):
-        chip(pen, x + 5, rows[0] - 8, box - 10, 16, name, 3)
+    # Direct: one model call that is asked for all four steps.
+    y0, lane_h = case_h + 8, 60
+    pen.rect(lane_x, y0, width - lane_x, lane_h, "panel", 7)
+    pen.title(lane_x + 9, y0 + 11.5, "Direct", "one model call for all four steps")
+    verdict(pen, width - 7, y0 + 11.5, "direct")
+    direct_y, box_x = y0 + 37, 22
+    pen.rect(box_x, direct_y - 16, right - box_x, 32, "model", 9)
+    pen.icon("model", box_x + 6, direct_y - 5.5, 11, "ink")
+    for middle, (name, _) in zip(mids, STEPS):
+        pen.rect(middle - 22, direct_y - 7, 44, 14, "chip", 3)
+        pen.text(middle, direct_y + DROP, name)
+    pen.arrow((right + CLEAR, direct_y), (outcome_x - CLEAR, direct_y))
+    assert outcome(pen, outcome_x, direct_y - 18, "direct") <= width - 5, "The outcome does not fit"
 
-    # Staged: the same steps, one box each.
-    pen.rect(panel_x, second, panel_w, lane, "panel", 7)
-    pen.title(panel_x + 9, second + 12, "Staged", "two model calls and two Python steps")
-    for index, (x, (name, owner)) in enumerate(zip(xs, STEPS)):
-        step(pen, x, rows[1] - 12, box, 24, name, owner)
+    # Staged: the same steps one after another, each with the result it returned.
+    y0 += lane_h + 8
+    pen.rect(lane_x, y0, width - lane_x, 112, "panel", 7)
+    pen.title(lane_x + 9, y0 + 11.5, "Staged", "two model calls and two Python steps")
+    verdict(pen, width - 7, y0 + 11.5, "staged")
+    above, cards = y0 + 21.5, y0 + 32.5
+    below, middle = cards + CARD_H + 11, cards + CARD_H / 2
+    for index, (x, w, (name, owner)) in enumerate(zip(xs, widths, STEPS)):
+        step(pen, x, cards, w, index + 1, name, owner)
         if index:
-            carry(pen, (xs[index - 1] + box + 1.5, rows[1]), (x - 1.5, rows[1]))
+            pen.arrow((x - GAP + CLEAR, middle), (x - CLEAR, middle))
+    pen.arrow((right + CLEAR, middle), (outcome_x - CLEAR, middle))
+    outcome(pen, outcome_x, middle - 18, "staged")
 
-    # The decision. Only accept reaches the CRM.
-    pen.rect(decide_x, 0.5, side, bottom - 1, "group", 6)
-    pen.title(decide_x + side / 2, 12, "Decision", anchor="middle")
-    chips = [bottom / 2 + 8 + offset for offset in (-17, 0, 17)]
-    for y, name in zip(chips, DECISIONS):
-        chip(pen, decide_x + 6, y - 7, side - 12, 14, name, 7)
-    table(pen, crm_x, chips[0] - TABLE_ROW * 2.5, written=True)
-    pen.text(crm_x + TABLE_W / 2, chips[0] + TABLE_ROW * 1.5 + 11, "CRM")
+    # The case reaches both workflows. In staged, each step reads only the parts it needs:
+    # the request and the sources come in from above, and the CRM from below.
+    pen.flow((trunk, case_h + CLEAR), (trunk, below), (lane_x + 2.5, below))
+    pen.flow((trunk, above), (lane_x + 2.5, above))
+    pen.arrow((trunk, direct_y), (box_x - CLEAR, direct_y))
+    pen.dot(trunk, direct_y)
+    pen.dot(trunk, above)
+    rails = (
+        (above, cards - CLEAR, ("request", "source"), (0, 2, 3)),
+        (below, cards + CARD_H + CLEAR, ("crm",), (1, 3)),
+    )
+    for rail, edge, names, columns in rails:
+        x = lane_x + 4.5
+        for name in names:
+            pen.icon(name, x, rail - 4.6, 9.2, "ink")
+            x += 11
+        last = mids[columns[-1]]
+        pen.flow((x + 1, rail), (last, rail))
+        for column in columns:
+            pen.arrow((mids[column], rail), (mids[column], edge))
+            if mids[column] != last:
+                pen.dot(mids[column], rail)
 
-    fork(pen, (margin + side + 1, bottom / 2), (left - 1.5, rows[0]), (left - 1.5, rows[1]))
-    for y in rows:
-        pen.arrow((right + 1.5, y), (decide_x - 1.5, y))
-    carry(pen, (decide_x + side + 1.5, chips[0]), (crm_x - 1.5, chips[0]))
-    key(pen, panel_x, WIDE[1] - 2.6)
+    y = WIDE[1] - 3
+    key_result(pen, key_fact(pen, key_kinds(pen, lane_x, y), y), y)
 
 
 def draw_narrow(pen):
-    """The same figure for a narrow screen: the two workflows run down the page side by side."""
+    """The same figure for a narrow screen: the staged steps run down the page."""
     width = NARROW[0]
-    margin, gap, box_w, box_h, between = 1, 14, 56, 22, 20
-    column = (width - 2 * margin - 8) / 2
-    lefts = (margin, width - margin - column)
-    mids = [x + column / 2 for x in lefts]
+    e = EXAMPLE
+    trunk, lane_x = 5, 11
+    outcome_x, outcome_h = 46, 36
 
     # The case.
-    case_h = 46
-    pen.rect(margin, 0.5, width - 2 * margin, case_h, "group", 6)
-    pen.title(9, case_h / 2 + 3.5, "Case")
-    pages(pen, 40, 10)
-    pen.text(66, case_h / 2 + 3.5, "Sources", anchor="start")
-    table(pen, 104, case_h / 2 - TABLE_ROW * 2 + 0.5)
-    pen.text(142, case_h / 2 + 3.5, "CRM", anchor="start")
+    top, h = 16, 28.5
+    tall = h + ROW + 0.4
+    case_h = top + h + 4 + tall + 4 + h + 6
+    pen.rect(0, 0, width, case_h, "panel", 7)
+    pen.title(9, 11.5, "Case", "what both workflows are given")
+    x = tile(pen, 8, top, width - 16, h, "request", "Request", 37)
+    for y, line in zip((top + 9.6, top + 20.2), e["request"]):
+        pen.text(x + 2, y + DROP, line, "start")
+    top += h + 4
+    x = tile(pen, 8, top, width - 16, tall, "source", "Source", 35)
+    quotation(pen, x, top + 9.6, e["quote_narrow"], 10.6)
+    top += tall + 4
+    x = tile(pen, 8, top, width - 16, h, "crm", "CRM record", 49)
+    assert record(pen, x + 3, top + 9.6, top + 20.2) <= width - 12, "The CRM record does not fit"
 
-    # The two workflows.
-    top = case_h + 0.5 + between
-    first = top + 40
-    ys = [first + index * (box_h + between) for index in range(4)]
-    panel_h = ys[3] + box_h + 9 - top
-    notes = (("one model call",), ("two model calls,", "two Python steps"))
-    for x, name, lines in zip(lefts, ("Direct", "Staged"), notes):
-        pen.rect(x, top, column, panel_h, "panel", 7)
-        pen.title(x + 9, top + 12, name)
-        for index, line in enumerate(lines):
-            assert pen.text_width(line) <= column - 16, f"{line!r} does not fit its column"
-            pen.note(x + 9, top + 22.5 + index * 9.5, line)
-        middle = x + column / 2
-        pen.arrow((middle, top + panel_h + 1.5), (middle, top + panel_h + gap - 1.5))
-    fork(pen, (width / 2, case_h + 1.5), (mids[0], top - 1.5), (mids[1], top - 1.5))
-    pen.rect(mids[0] - box_w / 2, ys[0] - 2, box_w, ys[3] + box_h - ys[0] + 4, "model", 8)
-    for index, (y, (name, owner)) in enumerate(zip(ys, STEPS)):
-        chip(pen, mids[0] - box_w / 2 + 5, y + 3, box_w - 10, box_h - 6, name, 3)
-        step(pen, mids[1] - box_w / 2, y, box_w, box_h, name, owner)
+    # Direct.
+    y0 = case_h + 8
+    box_x, box_y, box_w, box_h = 20, y0 + 19, 126, 44
+    result_y = box_y + box_h + GAP
+    lane_h = result_y + outcome_h + 21 - y0
+    pen.rect(lane_x, y0, width - lane_x, lane_h, "panel", 7)
+    pen.title(lane_x + 9, y0 + 11.5, "Direct", "one model call for all four steps")
+    pen.rect(box_x, box_y, box_w, box_h, "model", 9)
+    pen.icon("model", box_x + 7, box_y + box_h / 2 - 5.5, 11, "ink")
+    for index, (name, _) in enumerate(STEPS):
+        x, y = box_x + 25 + (index % 2) * 49, box_y + 6 + (index // 2) * 18
+        pen.rect(x, y, 45, 14, "chip", 3)
+        pen.text(x + 22.5, y + 7 + DROP, name)
+    middle = outcome_x + 20
+    pen.arrow((middle, box_y + box_h + CLEAR), (middle, result_y - CLEAR))
+    outcome(pen, outcome_x, result_y, "direct")
+    verdict(pen, width - 7, result_y + outcome_h + 14.5, "direct")
+    direct_y = box_y + box_h / 2
+
+    # Staged.
+    y0 += lane_h + 8
+    head, cards, card_x, card_w = y0 + 31, y0 + 44, 36, 117
+    tops = [cards + index * (CARD_H + GAP) for index in range(4)]
+    result_y = tops[3] + CARD_H + GAP
+    lane_h = result_y + outcome_h + 21 - y0
+    pen.rect(lane_x, y0, width - lane_x, lane_h, "panel", 7)
+    pen.title(lane_x + 9, y0 + 11.5, "Staged")
+    pen.note(lane_x + 9, y0 + 21.5, "two model calls and two Python steps")
+    for index, (top, (name, owner)) in enumerate(zip(tops, STEPS)):
+        step(pen, card_x, top, card_w, index + 1, name, owner)
         if index:
-            carry(pen, (mids[1], ys[index - 1] + box_h + 1.5), (mids[1], y - 1.5))
+            x = card_x + card_w / 2
+            pen.arrow((x, top - GAP + CLEAR), (x, top - CLEAR))
+    pen.arrow((middle, tops[3] + CARD_H + CLEAR), (middle, result_y - CLEAR))
+    outcome(pen, outcome_x, result_y, "staged")
+    verdict(pen, width - 7, result_y + outcome_h + 14.5, "staged")
 
-    # The decision. Only accept reaches the CRM.
-    decide_y, decide_h = top + panel_h + gap, 30
-    pen.rect(margin, decide_y, width - 2 * margin, decide_h, "group", 6)
-    pen.title(9, decide_y + decide_h / 2 + 3.5, "Decision")
-    chip_w = 34
-    chips = [56 + index * (chip_w + 6) for index in range(3)]
-    for x, name in zip(chips, DECISIONS):
-        chip(pen, x, decide_y + 8, chip_w, 14, name, 7)
-    accept = chips[0] + chip_w / 2
-    crm_y = decide_y + decide_h + between
-    carry(pen, (accept, decide_y + decide_h + 1.5), (accept, crm_y - 1.5))
-    table(pen, accept - TABLE_W / 2, crm_y, written=True)
-    pen.text(accept + TABLE_W / 2 + 6, crm_y + TABLE_ROW * 2 + DROP, "CRM", anchor="start")
+    # The case reaches both workflows. In staged, the request and the sources come down the
+    # left side and the CRM down the right, each to the steps that read it.
+    left, right = 24, width - 12
+    pen.flow((trunk, case_h + CLEAR), (trunk, head), (right, head), (right, head + 3.5))
+    pen.arrow((trunk, direct_y), (box_x - CLEAR, direct_y))
+    pen.dot(trunk, direct_y)
+    pen.flow((left, head), (left, head + 3.5))
+    pen.dot(left, head)
+    pen.icon("request", left - 9.7, head + 4.6, 9.2, "ink")
+    pen.icon("source", left + 0.5, head + 4.6, 9.2, "ink")
+    pen.icon("crm", right - 4.6, head + 4.6, 9.2, "ink")
+    rails = ((left, card_x - CLEAR, (0, 2, 3)), (right, card_x + card_w + CLEAR, (1, 3)))
+    for x, edge, rows in rails:
+        last = tops[rows[-1]] + 7.5
+        pen.flow((x, head + 15), (x, last))
+        for row in rows:
+            y = tops[row] + 7.5
+            pen.arrow((x, y), (edge, y))
+            if y != last:
+                pen.dot(x, y)
 
-    y = crm_y + TABLE_ROW * 4 + 18
-    key(pen, margin, y, KEY[:2])
-    key(pen, margin, y + 14, KEY[2:])
+    y = y0 + lane_h + 15
+    key_kinds(pen, lane_x, y)
+    key_fact(pen, lane_x, y + 13.5)
+    key_result(pen, lane_x, y + 27)
+    assert abs(y + 30 - NARROW[1]) < 1, f"The narrow figure is {y + 30:.1f} units high"
