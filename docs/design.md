@@ -8,24 +8,35 @@ simulated in memory.
 
 ## The two workflows
 
-```text
-Direct: sources + CRM -> one model response (fact, match, decision) -> CRM writer
-Staged: sources -> model extraction -> Python matching against the CRM
-        -> model evidence check -> Python decision rules -> CRM writer
-```
+<picture>
+  <source media="(max-width: 767px)" srcset="../assets/fig-workflows-narrow.svg">
+  <img src="../assets/fig-workflows.svg" width="100%" alt="One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. Its one response returned the fact and a match to one record, with no evidence label and no checks, and it accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.">
+</picture>
 
-Both workflows get the same extraction instructions and the same update policy. Direct is
-asked to follow the policy in its one response, and staged applies it in Python. In staged,
-the extractor and the verifier read only the sources, while matching and the decision rules
-also read the CRM.
+Both workflows take a case through the same four steps: extract the fact, match it to a CRM
+record, verify the evidence, and decide. They get the same extraction instructions and the same
+update policy. Direct is asked to follow the policy in its one response, and staged applies it
+in Python. In staged, the extractor reads the request and the sources. The verifier reads the
+request, the sources, the candidate, and the match. Neither model call sees the CRM records.
+Matching reads the CRM, and the decision rules read all of it. The request also carries the
+as-of date and whether the task asks for a current fact or a historical one.
+
+The figure follows test case `scenario-05-3` as it ran in `results/test`. Its source reports a
+role that is older than the one in the CRM, so the answer key says to reject the update. Both
+workflows extracted the same fact and matched the same record. Direct's one response has no
+evidence label and lists no checks, and it accepted the update, which replaced the newer role.
+Staged rejected it when the decision rules compared the two dates. The figure quotes the
+sentence that states the fact. Direct quoted exactly those words, and staged
+quoted the whole source. `tests/test_figure.py` checks every value in the figure against the
+saved run, and `scripts/demo.py` prints the same case.
 
 Splitting a task into chained steps with visible results comes from Wu et al. [1], and Khot
 et al. [2] show that a step can be ordinary code instead of a model.
 
 Two more one-call workflows serve as stronger baselines for the direct workflow. *Direct with
 thinking* is the same prompt with the model's reasoning mode turned on, so it can reason before
-it answers. *Guided direct* adds the checks that staged runs in Python to the prompt, asks the
-model to record each check before deciding, and gives three worked examples.
+it answers. *Guided direct* adds the checks that staged makes in its separate steps to the
+prompt, asks the model to record each check before deciding, and gives three worked examples.
 
 ## What the model extracts
 
@@ -74,9 +85,10 @@ Sending a doubtful case to review is a reject option in the sense of Chow [11]. 
 between accuracy on the accepted cases and coverage of the useful ones resembles the tradeoff
 studied in selective classification [12].
 
-The writer copies the initial CRM, checks the record type, and stores an accepted value with
-its date, source, and quote. Other records and facts stay as they were. Every execution starts
-from the same original CRM, and an invalid response writes nothing.
+The CRM writer is the Python code that saves an accepted update. It copies the initial CRM,
+checks the record type, and stores the accepted value with its date, source, and quote. Other
+records and facts stay as they were. Every execution starts from the same original CRM, and an
+invalid response writes nothing.
 
 ## Fixes after the test
 
@@ -90,6 +102,9 @@ The prompts, the model, and the direct workflow are the same in both.
 | Missing organization | An organization written as the string "null" counts as missing |
 | Unknown CRM organization | A CRM record without an organization does not conflict with a stated organization |
 | Longer or shorter names | A name that lengthens or shortens an existing record's name is ambiguous, not a new record |
+
+The first two fixes run as a Python check right after extraction, and the other two are part
+of matching.
 
 `--workflow 3` runs the original version, and saved runs record which version they used, so
 both can be replayed. The confirmed failures are regression tests in
@@ -136,9 +151,28 @@ and whether unrelated records stayed the same. Main results use one execution pe
 method, and repeats only measure consistency. Local inference bills no API cost.
 
 The reports give 95% Wilson intervals [15] for rates and an exact McNemar test [16] for paired
-differences. The interval for a paired difference is a normal approximation. Kapoor et al. [17] argue that agent evaluations should look beyond accuracy and
-work out where a gain comes from, which is why the analysis also scores parts of the workflow
-separately.
+differences. The interval for a paired difference is a normal approximation. Kapoor et al. [17]
+argue that agent evaluations should look beyond accuracy and work out where a gain comes from,
+which is why the analysis also scores parts of the workflow separately.
+
+## Figures
+
+`scripts/workflow_drawing.py` draws the workflow figure once, and the report and the README
+each render it with their own font. `scripts/report_figures.py` draws the report's charts and
+`scripts/build_figures.py` draws the README's. A color stands for related things in all of them.
+
+| Color | Workflow figure | Charts |
+| --- | --- | --- |
+| Green | A model call | The one-call workflows: direct, and guided direct in a lighter green |
+| Violet | Python code | The staged workflow, where Python matches and decides |
+| Light violet | | A workflow in between: Python matches and decides on an extracted fact, with no verifier |
+| Orange | The new fact, from the quoted sentence to the CRM value | A review/reject case that was accepted, so its fact was written |
+| Gray, white, hatching | | An invalid response, a case that was held back, and the run that uses the answer key's candidate |
+
+The green, the lighter green, and the violet stay distinct under simulated red-green color
+blindness. In the report's charts each workflow also keeps its own marker, so they read in a
+grayscale print. The icons in the workflow figure come from [Lucide](https://lucide.dev) (ISC
+license) and are stored as outlines in `scripts/workflow_icons.py`.
 
 ## Code layout
 
@@ -153,6 +187,7 @@ separately.
 | `evaluation.py`, `reporting.py` | Scoring saved runs and writing their reports |
 | `variants.py`, `stats.py` | Rescoring parts of the workflow, intervals, and paired tests |
 | `tests/test_regressions.py` | The confirmed failures, replayed through workflows 3 and 4 |
+| `tests/test_figure.py` | The workflow figure's example case, checked against the saved test run |
 | `data.py` | Dataset checks and the grouped split |
 | `cli.py` | The `crm-study` commands |
 
