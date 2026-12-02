@@ -81,9 +81,12 @@ WORKFLOW_STYLE = """
 .wf-outline{fill:none;stroke:#27334a;stroke-width:1.5}
 .wf-fact{fill:#f6c292}
 .wf-badge{fill:#27334a}
+.wf-open_badge{fill:#ffffff;stroke:#27334a;stroke-width:1.4}
 .wf-chosen{fill:#27334a;stroke:#27334a;stroke-width:1.7}
 .wf-option{fill:#ffffff;stroke:#8a94a1;stroke-width:1.7}
 .wf-rule{stroke:#98a2ac;stroke-width:1.2}
+.wf-divider{stroke:#98a2ac;stroke-width:1.4;stroke-dasharray:1.4 4.1;stroke-linecap:round}
+.wf-missing{stroke:#7c8591;stroke-width:2.2}
 .wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4;stroke-linejoin:round}
 .wf-flow-head{fill:#8aa4c4}
 .wf-ghost{fill:none;stroke:#c3cedb;stroke-width:3.4;stroke-dasharray:5.3 4.3}
@@ -105,9 +108,12 @@ WORKFLOW_STYLE = """
 .wf-outline{stroke:#c9d1d9}
 .wf-fact{fill:#7b4a20}
 .wf-badge{fill:#c9d1d9}
+.wf-open_badge{fill:#0d1117;stroke:#c9d1d9}
 .wf-chosen{fill:#c9d1d9;stroke:#c9d1d9}
 .wf-option{fill:#0d1117;stroke:#8b949e}
 .wf-rule{stroke:#8b949e}
+.wf-divider{stroke:#8b949e}
+.wf-missing{stroke:#9198a1}
 .wf-flow{stroke:#506b8c}
 .wf-flow-head{fill:#506b8c}
 .wf-ghost{stroke:#333d4b}
@@ -326,9 +332,9 @@ class WorkflowPen:
     def text(self, x, y, value, anchor="middle", tone="ink"):
         self.figure.text(x * self.scale, y * self.scale, value, NOTE, anchor, WORKFLOW_TONES[tone])
 
-    def digit(self, x, y, value):
-        """A step's number, in white on its badge."""
-        self.figure.text(x * self.scale, y * self.scale, value, 16, "middle", "wf-white")
+    def digit(self, x, y, value, tone="white"):
+        """A step's number on its badge: white on a solid badge, ink on an open one."""
+        self.figure.text(x * self.scale, y * self.scale, value, 16, "middle", WORKFLOW_TONES[tone])
 
     def title(self, x, y, name, note=None, anchor="start"):
         """A name at the label size, with an optional description after it as a note."""

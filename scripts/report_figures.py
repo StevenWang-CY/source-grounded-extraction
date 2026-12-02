@@ -57,6 +57,7 @@ STYLES = {
     "outline": (None, NAVY, 0.6),
     "fact": (HexColor("#F6C292"), None, 0),
     "badge": (NAVY, None, 0),
+    "open_badge": (white, NAVY, 0.6),
     "chosen": (NAVY, NAVY, 0.7),
     "option": (white, HexColor("#8A94A1"), 0.7),
 }
@@ -69,7 +70,13 @@ TONES = {
     "good": HexColor("#1E8E5A"),
     "bad": HexColor("#C8402F"),
 }
-LINES = {"rule": (SLATE, 0.5)}
+# Thin lines: a rule, the dotted divider between two parts of one response, and the dash that
+# stands for a result that was not returned. Each is (color, width, dash).
+LINES = {
+    "rule": (SLATE, 0.5, None),
+    "divider": (SLATE, 0.6, [0.6, 1.7]),
+    "missing": (HexColor("#7C8591"), 0.9, None),
+}
 # An arrow that was taken, and the faint one for a write that did not happen.
 ARROWS = {"flow": (FLOW, None), "ghost": (HexColor("#C3CEDB"), [2.2, 1.8])}
 ARROW_WIDTH, ARROW_HEAD = 1.4, 4.6
@@ -182,9 +189,18 @@ class ReportPen:
         )
 
     def line(self, x0, y0, x1, y1, kind):
-        color, width = LINES[kind]
+        color, width, dash = LINES[kind]
         self.drawing.add(
-            Line(x0, self.height - y0, x1, self.height - y1, strokeColor=color, strokeWidth=width)
+            Line(
+                x0,
+                self.height - y0,
+                x1,
+                self.height - y1,
+                strokeColor=color,
+                strokeWidth=width,
+                strokeDashArray=dash,
+                strokeLineCap=1 if dash else 0,
+            )
         )
 
     def flow(self, *points):
@@ -271,8 +287,8 @@ class ReportPen:
             )
         )
 
-    def digit(self, x, y, value):
-        """A step's number, in white on its badge."""
+    def digit(self, x, y, value, tone="white"):
+        """A step's number on its badge: white on a solid badge, ink on an open one."""
         self.drawing.add(
             String(
                 x,
@@ -280,7 +296,7 @@ class ReportPen:
                 value,
                 fontName=self.bold,
                 fontSize=7.2,
-                fillColor=white,
+                fillColor=TONES[tone],
                 textAnchor="middle",
             )
         )

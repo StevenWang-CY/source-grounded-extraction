@@ -61,7 +61,7 @@ class Recorder:
     def note(self, x, y, value):
         self.words.append(value)
 
-    def digit(self, x, y, value):
+    def digit(self, x, y, value, tone="white"):
         self.words.append(value)
 
     def icon(self, name, x, y, size, tone):
@@ -97,6 +97,10 @@ def test_the_figure_shows_what_each_workflow_did_with_the_case():
     assert direct["workflow_version"] == "3" and not direct["error"]
     assert direct["prediction"]["decision"] == EXAMPLE["direct"][0] == "accept"
     assert direct["prediction"]["candidate"]["evidence"] == QUOTE
+    # The one direct response returned a match, no evidence label, and no checks.
+    assert direct["prediction"]["resolution"]["status"] == EXAMPLE["match"]
+    assert "verification" not in direct_steps and "checks" not in direct["prediction"]
+    assert set(drawing.MISSING) == {"Verify", "Decide"}
     assert direct_steps["crm_update"]["applied"]
     assert role(direct_steps["crm_update"]["crm"]) == EXAMPLE["candidate"]
 

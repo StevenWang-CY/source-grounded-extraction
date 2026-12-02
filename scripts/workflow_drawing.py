@@ -42,8 +42,9 @@ DESCRIPTION = (
     "One test case followed through the two workflows. The case has a request for the role of "
     "Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, "
     "2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call "
-    "to extract, match, verify, and decide. It accepted the update, so the older role replaced "
-    "the newer one. Staged runs the same four steps one after another. Extract is a model call "
+    "to extract, match, verify, and decide. Its one response returned the fact and a match to "
+    "one record, with no evidence label and no checks, and it accepted the update, so the older "
+    "role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call "
     "that reads the request and the source. Match is Python code that reads the CRM and found "
     "one record. Verify is a model call that reads the request and the source and found the "
     "evidence supported. Decide is Python code that reads all of it. Its checks passed for the "
@@ -51,10 +52,13 @@ DESCRIPTION = (
     "not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer "
     "role."
 )
+# What the one direct response returned for the last two steps in the example case. It has no
+# evidence label and lists no checks, so these say what is missing.
+MISSING = {"Verify": "not returned", "Decide": "no checks returned"}
 KEY = (("model", "Model call", 5), ("python", "Python code", 1.5))
 FACT, RESULT = "The new fact from the source", "The result in this case"
 WIDE = (468, 256)
-NARROW = (176, 719)
+NARROW = (176, 741)
 # The height of a staged step's card and of one row of text inside it.
 CARD_H, ROW = 62, 10.2
 # A text baseline this far below a row's middle centers 8 pt text in the row.
@@ -77,6 +81,13 @@ def radio(pen, x, y, label, chosen):
     pen.text(x + 9.5, y + DROP, label, "start", "ink" if chosen else "mute")
 
 
+def badge(pen, x, y, number, solid=True):
+    """A step's number. A staged step has a solid badge, and a step inside the one direct call
+    has an open one."""
+    pen.circle(x, y, 4.6, "badge" if solid else "open_badge")
+    pen.digit(x, y + 2.5, str(number), "white" if solid else "ink")
+
+
 def card(pen, x, y, w, number, name, owner):
     """A staged step's box: its number, its name, and who runs it. Returns the first row's middle.
 
@@ -87,8 +98,7 @@ def card(pen, x, y, w, number, name, owner):
     pen.rect(x, y, w, CARD_H, "card", radius)
     pen.top(x, y, w, head, owner, radius)
     pen.rect(x, y, w, CARD_H, "outline", radius)
-    pen.circle(x + 9, y + head / 2, 4.6, "badge")
-    pen.digit(x + 9, y + head / 2 + 2.5, str(number))
+    badge(pen, x + 9, y + head / 2, number)
     pen.text(x + 17, y + head / 2 + DROP, name, "start")
     pen.icon(owner, x + w - 14.5, y + head / 2 - 4.8, 9.6, "ink")
     return y + head + 3.4 + ROW / 2
@@ -119,6 +129,27 @@ def step(pen, x, y, w, number, name, owner):
             assert field(pen, x + 5, row, icon, label) <= x + w - 15, f"{label!r} does not fit"
             mark, tone = ("pass", "good") if passed else ("fail", "bad")
             pen.icon(mark, x + w - 12.5, row - 4, 8, tone)
+
+
+def returned(pen, x, y, name):
+    """What the one direct response returned for a step in the example case, starting at x.
+
+    It returned the same fact and the same match as staged. It has no evidence label and lists
+    no checks, so the last two steps show a dash and what is missing. Returns the right edge.
+    """
+    if name == "Extract":
+        role, day = EXAMPLE["candidate"]
+        width = pen.text_width(role) + pen.text_width(day) + 13
+        pen.rect(x - 1, y - 5.6, width, 11.2, "fact", 1.5)
+        pen.text(x + 2.5, y + DROP, role, "start")
+        pen.text(x + width - 4.5, y + DROP, day, "end")
+        return x - 1 + width
+    if name == "Match":
+        radio(pen, x, y, EXAMPLE["match"], True)
+        return x + 9.5 + pen.text_width(EXAMPLE["match"])
+    pen.line(x + 0.5, y, x + 5.5, y, "missing")
+    pen.text(x + 9.5, y + DROP, MISSING[name], "start", "mute")
+    return x + 9.5 + pen.text_width(MISSING[name])
 
 
 def selector(pen, x, y, w, chosen):
@@ -249,17 +280,26 @@ def draw_wide(pen):
     x = tile(pen, 317, top, 143, h, "crm", "CRM record", 49)
     assert record(pen, x + 3, first, second) <= 317 + 143 - 4, "The CRM record does not fit"
 
-    # Direct: one model call that is asked for all four steps.
+    # Direct: one model call that is asked for all four steps. Its card spans the four staged
+    # steps below it and shows what the one response returned for each.
     y0, lane_h = case_h + 8, 60
     pen.rect(lane_x, y0, width - lane_x, lane_h, "panel", 7)
     pen.title(lane_x + 9, y0 + 11.5, "Direct", "one model call for all four steps")
     verdict(pen, width - 7, y0 + 11.5, "direct")
-    direct_y, box_x = y0 + 37, 22
-    pen.rect(box_x, direct_y - 16, right - box_x, 32, "model", 9)
-    pen.icon("model", box_x + 6, direct_y - 5.5, 11, "ink")
-    for middle, (name, _) in zip(mids, STEPS):
-        pen.rect(middle - 22, direct_y - 7, 44, 14, "chip", 3)
-        pen.text(middle, direct_y + DROP, name)
+    direct_y, head, height = y0 + 37, 15, 32
+    top, left = direct_y - height / 2, xs[0]
+    pen.rect(left, top, right - left, height, "card", 6)
+    pen.top(left, top, right - left, head, "model", 6)
+    for index, (x, (name, _)) in enumerate(zip(xs, STEPS)):
+        badge(pen, x + 9, top + head / 2, index + 1, solid=False)
+        pen.text(x + 17, top + head / 2 + DROP, name, "start")
+        edge = right if name == STEPS[-1][0] else xs[index + 1] - GAP / 2
+        if index:
+            pen.line(x - GAP / 2, top + head + 3, x - GAP / 2, top + height - 3, "divider")
+        end = returned(pen, x + 6, top + head + (height - head) / 2, name)
+        assert end <= edge - 2.5, f"What direct returned for {name} does not fit"
+    pen.icon("model", right - 14.5, top + head / 2 - 4.8, 9.6, "ink")
+    pen.rect(left, top, right - left, height, "outline", 6)
     pen.arrow((right + CLEAR, direct_y), (outcome_x - CLEAR, direct_y))
     assert outcome(pen, outcome_x, direct_y - 18, "direct") <= width - 5, "The outcome does not fit"
 
@@ -281,7 +321,7 @@ def draw_wide(pen):
     # the request and the sources come in from above, and the CRM from below.
     pen.flow((trunk, case_h + CLEAR), (trunk, below), (lane_x + 2.5, below))
     pen.flow((trunk, above), (lane_x + 2.5, above))
-    pen.arrow((trunk, direct_y), (box_x - CLEAR, direct_y))
+    pen.arrow((trunk, direct_y), (xs[0] - CLEAR, direct_y))
     pen.dot(trunk, direct_y)
     pen.dot(trunk, above)
     rails = (
@@ -327,19 +367,24 @@ def draw_narrow(pen):
     x = tile(pen, 8, top, width - 16, h, "crm", "CRM record", 49)
     assert record(pen, x + 3, top + 9.6, top + 20.2) <= width - 12, "The CRM record does not fit"
 
-    # Direct.
+    # Direct. The card lists the four steps down the page with what the one response returned.
     y0 = case_h + 8
-    box_x, box_y, box_w, box_h = 20, y0 + 19, 126, 44
+    head, pitch = 15, 11.6
+    box_x, box_y, box_w, box_h = 20, y0 + 19, width - 26, head + 4 * pitch + 5
     result_y = box_y + box_h + GAP
     lane_h = result_y + outcome_h + 21 - y0
     pen.rect(lane_x, y0, width - lane_x, lane_h, "panel", 7)
-    pen.title(lane_x + 9, y0 + 11.5, "Direct", "one model call for all four steps")
-    pen.rect(box_x, box_y, box_w, box_h, "model", 9)
-    pen.icon("model", box_x + 7, box_y + box_h / 2 - 5.5, 11, "ink")
+    pen.title(lane_x + 9, y0 + 11.5, "Direct")
+    pen.rect(box_x, box_y, box_w, box_h, "card", 6)
+    pen.top(box_x, box_y, box_w, head, "model", 6)
+    pen.text(box_x + 7, box_y + head / 2 + DROP, "one model call for all four steps", "start")
+    pen.icon("model", box_x + box_w - 14.5, box_y + head / 2 - 4.8, 9.6, "ink")
     for index, (name, _) in enumerate(STEPS):
-        x, y = box_x + 25 + (index % 2) * 49, box_y + 6 + (index // 2) * 18
-        pen.rect(x, y, 45, 14, "chip", 3)
-        pen.text(x + 22.5, y + 7 + DROP, name)
+        y = box_y + head + 2.5 + pitch * (index + 0.5)
+        badge(pen, box_x + 9, y, index + 1, solid=False)
+        pen.text(box_x + 17, y + DROP, name, "start")
+        assert returned(pen, box_x + 58, y, name) <= box_x + box_w - 3, f"{name} does not fit"
+    pen.rect(box_x, box_y, box_w, box_h, "outline", 6)
     middle = outcome_x + 20
     pen.arrow((middle, box_y + box_h + CLEAR), (middle, result_y - CLEAR))
     outcome(pen, outcome_x, result_y, "direct")

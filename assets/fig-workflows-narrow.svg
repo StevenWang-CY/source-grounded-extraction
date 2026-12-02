@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1716" width="420" height="1716" role="img">
-<desc>One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. It accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1768" width="420" height="1768" role="img">
+<desc>One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. Its one response returned the fact and a match to one record, with no evidence label and no checks, and it accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.</desc>
 <style>@font-face{font-family:'STIX Two Text';src:url(data:font/woff;base64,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) format('woff')}
 svg{font-family:'STIX Two Text',serif;font-size:21px}
 text{fill:#1f2328}
@@ -47,9 +47,12 @@ text{fill:#e6edf3}
 .wf-outline{fill:none;stroke:#27334a;stroke-width:1.5}
 .wf-fact{fill:#f6c292}
 .wf-badge{fill:#27334a}
+.wf-open_badge{fill:#ffffff;stroke:#27334a;stroke-width:1.4}
 .wf-chosen{fill:#27334a;stroke:#27334a;stroke-width:1.7}
 .wf-option{fill:#ffffff;stroke:#8a94a1;stroke-width:1.7}
 .wf-rule{stroke:#98a2ac;stroke-width:1.2}
+.wf-divider{stroke:#98a2ac;stroke-width:1.4;stroke-dasharray:1.4 4.1;stroke-linecap:round}
+.wf-missing{stroke:#7c8591;stroke-width:2.2}
 .wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4;stroke-linejoin:round}
 .wf-flow-head{fill:#8aa4c4}
 .wf-ghost{fill:none;stroke:#c3cedb;stroke-width:3.4;stroke-dasharray:5.3 4.3}
@@ -71,9 +74,12 @@ text{fill:#e6edf3}
 .wf-outline{stroke:#c9d1d9}
 .wf-fact{fill:#7b4a20}
 .wf-badge{fill:#c9d1d9}
+.wf-open_badge{fill:#0d1117;stroke:#c9d1d9}
 .wf-chosen{fill:#c9d1d9;stroke:#c9d1d9}
 .wf-option{fill:#0d1117;stroke:#8b949e}
 .wf-rule{stroke:#8b949e}
+.wf-divider{stroke:#8b949e}
+.wf-missing{stroke:#9198a1}
 .wf-flow{stroke:#506b8c}
 .wf-flow-head{fill:#506b8c}
 .wf-ghost{stroke:#333d4b}
@@ -85,7 +91,7 @@ text{fill:#e6edf3}
 }
 </style>
 <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-page" width="7" height="7"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>
-<rect class="page" width="420" height="1716"/>
+<rect class="page" width="420" height="1768"/>
 <rect x="0.0" y="0.0" width="420.0" height="300.9" rx="16.7" class="wf-panel"/>
 <text x="21.5" y="27.4" font-size="21" text-anchor="start">Case</text>
 <text x="75.6" y="27.4" font-size="18" text-anchor="start" class="soft">what both workflows are given</text>
@@ -112,168 +118,183 @@ text{fill:#e6edf3}
 <text x="170.9" y="273.5" font-size="18" text-anchor="start">CEO</text>
 <path class="wf-icon wf-soft" stroke-width="1.59" d="M233.2 258.4L233.2 261.8M239.9 258.4L239.9 261.8M230.7 260.1L242.4 260.1C243.3 260.1 244.1 260.9 244.1 261.8L244.1 273.5C244.1 274.4 243.3 275.1 242.4 275.1L230.7 275.1C229.8 275.1 229.1 274.4 229.1 273.5L229.1 261.8C229.1 260.9 229.8 260.1 230.7 260.1ZM229.1 265.1L244.1 265.1"/>
 <text x="254.2" y="273.5" font-size="18" text-anchor="start">2026-10-01</text>
-<rect x="26.2" y="320.0" width="393.8" height="316.2" rx="16.7" class="wf-panel"/>
+<rect x="26.2" y="320.0" width="393.8" height="369.6" rx="16.7" class="wf-panel"/>
 <text x="47.7" y="347.5" font-size="21" text-anchor="start">Direct</text>
-<text x="114.7" y="347.5" font-size="18" text-anchor="start" class="soft">one model call for all four steps</text>
-<rect x="47.7" y="365.4" width="300.7" height="105.0" rx="21.5" class="wf-model"/>
-<path class="wf-icon wf-ink" stroke-width="2.08" d="M77.6 413.5L77.6 409.1L73.2 409.1M71.0 413.5L84.1 413.5C85.3 413.5 86.3 414.5 86.3 415.7L86.3 424.4C86.3 425.6 85.3 426.6 84.1 426.6L71.0 426.6C69.8 426.6 68.8 425.6 68.8 424.4L68.8 415.7C68.8 414.5 69.8 413.5 71.0 413.5ZM66.6 420.0L68.8 420.0M86.3 420.0L88.5 420.0M80.8 418.9L80.8 421.1M74.3 418.9L74.3 421.1"/>
-<rect x="107.4" y="379.7" width="107.4" height="33.4" rx="7.2" class="wf-chip"/>
-<text x="161.1" y="403.1" font-size="18" text-anchor="middle">Extract</text>
-<rect x="224.3" y="379.7" width="107.4" height="33.4" rx="7.2" class="wf-chip"/>
-<text x="278.0" y="403.1" font-size="18" text-anchor="middle">Match</text>
-<rect x="107.4" y="422.6" width="107.4" height="33.4" rx="7.2" class="wf-chip"/>
-<text x="161.1" y="446.0" font-size="18" text-anchor="middle">Verify</text>
-<rect x="224.3" y="422.6" width="107.4" height="33.4" rx="7.2" class="wf-chip"/>
-<text x="278.0" y="446.0" font-size="18" text-anchor="middle">Decide</text>
-<line x1="157.5" y1="473.9" x2="157.5" y2="486.6" class="wf-flow"/>
-<path class="wf-flow-head" d="M157.5 496.6L152.0 485.6L163.0 485.6Z"/>
-<rect x="109.8" y="500.2" width="95.5" height="85.9" rx="9.5" class="wf-card"/>
-<path class="wf-chosen" style="stroke:none" d="M109.8 528.8V509.7Q109.8 500.2 119.3 500.2H195.7Q205.2 500.2 205.2 509.7V528.8Z"/>
-<text x="157.5" y="521.2" font-size="18" text-anchor="middle" class="wf-white">accept</text>
-<text x="157.5" y="549.8" font-size="18" text-anchor="middle" class="soft">review</text>
-<line x1="109.8" y1="557.5" x2="205.2" y2="557.5" class="wf-rule"/>
-<text x="157.5" y="578.5" font-size="18" text-anchor="middle" class="soft">reject</text>
-<rect x="109.8" y="500.2" width="95.5" height="85.9" rx="9.5" class="wf-outline"/>
-<line x1="208.8" y1="514.5" x2="221.5" y2="514.5" class="wf-flow"/>
-<path class="wf-flow-head" d="M231.5 514.5L220.5 520.0L220.5 509.0Z"/>
-<rect x="235.1" y="501.4" width="102.6" height="77.3" rx="4.8" class="wf-card"/>
-<path class="wf-table_head" style="stroke:none" d="M235.1 527.6V506.1Q235.1 501.4 239.8 501.4H332.9Q337.7 501.4 337.7 506.1V527.6Z"/>
-<path class="wf-fact" style="stroke:none" d="M235.1 527.6V573.9Q235.1 578.7 239.8 578.7H332.9Q337.7 578.7 337.7 573.9V527.6Z"/>
-<line x1="235.1" y1="527.6" x2="337.7" y2="527.6" class="wf-rule"/>
-<rect x="235.1" y="501.4" width="102.6" height="77.3" rx="4.8" class="wf-outline"/>
-<path class="wf-icon wf-soft" stroke-width="1.48" d="M272.4 509.2C272.4 510.5 269.4 511.5 265.6 511.5C261.8 511.5 258.8 510.5 258.8 509.2C258.8 508.0 261.8 506.9 265.6 506.9C269.4 506.9 272.4 508.0 272.4 509.2ZM258.8 509.2L258.8 519.8C258.8 521.0 261.8 522.1 265.6 522.1C269.4 522.1 272.4 521.0 272.4 519.8L272.4 509.2M258.8 514.5C258.8 515.8 261.8 516.8 265.6 516.8C269.4 516.8 272.4 515.8 272.4 514.5"/>
-<text x="299.5" y="521.2" font-size="18" text-anchor="middle" class="soft">CRM</text>
-<text x="286.4" y="547.4" font-size="18" text-anchor="middle">COO</text>
-<text x="286.4" y="571.3" font-size="18" text-anchor="middle">2025-09-12</text>
-<path class="wf-icon wf-bad" stroke-width="1.78" d="M111.0 613.8C111.0 618.9 106.8 623.1 101.7 623.1C96.5 623.1 92.3 618.9 92.3 613.8C92.3 608.6 96.5 604.4 101.7 604.4C106.8 604.4 111.0 608.6 111.0 613.8ZM104.5 611.0L98.9 616.6M98.9 611.0L104.5 616.6"/>
-<text x="403.3" y="620.7" font-size="18" text-anchor="end" class="soft">the older role replaced the newer one</text>
-<rect x="26.2" y="655.3" width="393.8" height="952.2" rx="16.7" class="wf-panel"/>
-<text x="47.7" y="682.7" font-size="21" text-anchor="start">Staged</text>
-<text x="47.7" y="706.6" font-size="18" text-anchor="start" class="soft">two model calls and two Python steps</text>
-<rect x="85.9" y="760.3" width="279.2" height="148.0" rx="14.3" class="wf-card"/>
-<path class="wf-model" style="stroke:none" d="M85.9 796.1V774.6Q85.9 760.3 100.2 760.3H350.8Q365.1 760.3 365.1 774.6V796.1Z"/>
-<rect x="85.9" y="760.3" width="279.2" height="148.0" rx="14.3" class="wf-outline"/>
-<circle class="wf-badge" cx="107.4" cy="778.2" r="11.0"/>
-<text x="107.4" y="784.2" font-size="16" text-anchor="middle" class="wf-white">1</text>
-<text x="126.5" y="784.9" font-size="18" text-anchor="start">Extract</text>
-<path class="wf-icon wf-ink" stroke-width="1.81" d="M342.0 774.4L342.0 770.6L338.1 770.6M336.2 774.4L347.7 774.4C348.7 774.4 349.6 775.2 349.6 776.3L349.6 783.9C349.6 785.0 348.7 785.8 347.7 785.8L336.2 785.8C335.2 785.8 334.3 785.0 334.3 783.9L334.3 776.3C334.3 775.2 335.2 774.4 336.2 774.4ZM332.4 780.1L334.3 780.1M349.6 780.1L351.5 780.1M344.8 779.1L344.8 781.1M339.1 779.1L339.1 781.1"/>
-<rect x="93.1" y="828.5" width="162.3" height="48.7" rx="3.6" class="wf-fact"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M112.0 813.0C112.0 815.3 110.2 817.2 107.9 817.2C105.6 817.2 103.7 815.3 103.7 813.0C103.7 810.7 105.6 808.9 107.9 808.9C110.2 808.9 112.0 810.7 112.0 813.0ZM114.5 823.9C114.5 820.2 111.6 817.2 107.9 817.2C104.2 817.2 101.2 820.2 101.2 823.9"/>
-<text x="125.5" y="823.1" font-size="18" text-anchor="start">Lorenzo Mensah</text>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M111.2 847.4L111.2 834.0C111.2 833.1 110.5 832.4 109.5 832.4L106.2 832.4C105.3 832.4 104.5 833.1 104.5 834.0L104.5 847.4M101.2 835.7L114.5 835.7C115.5 835.7 116.2 836.5 116.2 837.4L116.2 845.7C116.2 846.7 115.5 847.4 114.5 847.4L101.2 847.4C100.3 847.4 99.5 846.7 99.5 845.7L99.5 837.4C99.5 836.5 100.3 835.7 101.2 835.7Z"/>
-<text x="125.5" y="847.4" font-size="18" text-anchor="start">COO</text>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M104.5 856.7L104.5 860.0M111.2 856.7L111.2 860.0M102.0 858.4L113.7 858.4C114.6 858.4 115.4 859.1 115.4 860.0L115.4 871.7C115.4 872.7 114.6 873.4 113.7 873.4L102.0 873.4C101.1 873.4 100.3 872.7 100.3 871.7L100.3 860.0C100.3 859.1 101.1 858.4 102.0 858.4ZM100.3 863.4L115.4 863.4"/>
-<text x="125.5" y="871.7" font-size="18" text-anchor="start">2025-09-12</text>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M111.2 881.9C110.3 881.9 109.5 882.6 109.5 883.6L109.5 888.6C109.5 889.5 110.3 890.2 111.2 890.2C111.7 890.2 112.0 890.6 112.0 891.1L112.0 891.9C112.0 892.8 111.3 893.6 110.4 893.6C109.9 893.6 109.5 893.9 109.5 894.4L109.5 896.1C109.5 896.5 109.9 896.9 110.4 896.9C113.1 896.9 115.4 894.7 115.4 891.9L115.4 883.6C115.4 882.6 114.6 881.9 113.7 881.9ZM102.0 881.9C101.1 881.9 100.3 882.6 100.3 883.6L100.3 888.6C100.3 889.5 101.1 890.2 102.0 890.2C102.5 890.2 102.9 890.6 102.9 891.1L102.9 891.9C102.9 892.8 102.1 893.6 101.2 893.6C100.7 893.6 100.3 893.9 100.3 894.4L100.3 896.1C100.3 896.5 100.7 896.9 101.2 896.9C103.9 896.9 106.2 894.7 106.2 891.9L106.2 883.6C106.2 882.6 105.4 881.9 104.5 881.9Z"/>
-<text x="125.5" y="896.1" font-size="18" text-anchor="start">exact quote</text>
-<rect x="85.9" y="938.1" width="279.2" height="148.0" rx="3.6" class="wf-card"/>
-<path class="wf-python" style="stroke:none" d="M85.9 973.9V941.7Q85.9 938.1 89.5 938.1H361.5Q365.1 938.1 365.1 941.7V973.9Z"/>
-<rect x="85.9" y="938.1" width="279.2" height="148.0" rx="3.6" class="wf-outline"/>
-<circle class="wf-badge" cx="107.4" cy="956.0" r="11.0"/>
-<text x="107.4" y="961.9" font-size="16" text-anchor="middle" class="wf-white">2</text>
-<text x="126.5" y="962.7" font-size="18" text-anchor="start">Match</text>
-<path class="wf-icon wf-ink" stroke-width="1.81" d="M347.7 959.8L351.5 956.0L347.7 952.2M336.2 952.2L332.4 956.0L336.2 959.8M344.4 948.3L339.6 963.6"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M115.4 988.3C115.4 989.7 112.0 990.8 107.9 990.8C103.7 990.8 100.3 989.7 100.3 988.3C100.3 986.9 103.7 985.8 107.9 985.8C112.0 985.8 115.4 986.9 115.4 988.3ZM100.3 988.3L100.3 1000.0C100.3 1001.4 103.7 1002.5 107.9 1002.5C112.0 1002.5 115.4 1001.4 115.4 1000.0L115.4 988.3M100.3 994.2C100.3 995.5 103.7 996.7 107.9 996.7C112.0 996.7 115.4 995.5 115.4 994.2"/>
-<text x="125.5" y="1000.8" font-size="18" text-anchor="start" class="soft">CRM record</text>
-<circle class="wf-chosen" cx="107.4" cy="1018.5" r="6.0"/>
-<text x="122.9" y="1025.2" font-size="18" text-anchor="start">matched</text>
-<circle class="wf-option" cx="107.4" cy="1042.8" r="6.0"/>
-<text x="122.9" y="1049.5" font-size="18" text-anchor="start" class="mute">ambiguous</text>
-<circle class="wf-option" cx="107.4" cy="1067.2" r="6.0"/>
-<text x="122.9" y="1073.9" font-size="18" text-anchor="start" class="mute">new</text>
-<line x1="225.5" y1="911.8" x2="225.5" y2="924.5" class="wf-flow"/>
-<path class="wf-flow-head" d="M225.5 934.5L220.0 923.5L231.0 923.5Z"/>
-<rect x="85.9" y="1115.9" width="279.2" height="148.0" rx="14.3" class="wf-card"/>
-<path class="wf-model" style="stroke:none" d="M85.9 1151.7V1130.2Q85.9 1115.9 100.2 1115.9H350.8Q365.1 1115.9 365.1 1130.2V1151.7Z"/>
-<rect x="85.9" y="1115.9" width="279.2" height="148.0" rx="14.3" class="wf-outline"/>
-<circle class="wf-badge" cx="107.4" cy="1133.8" r="11.0"/>
-<text x="107.4" y="1139.7" font-size="16" text-anchor="middle" class="wf-white">3</text>
-<text x="126.5" y="1140.4" font-size="18" text-anchor="start">Verify</text>
-<path class="wf-icon wf-ink" stroke-width="1.81" d="M342.0 1129.9L342.0 1126.1L338.1 1126.1M336.2 1129.9L347.7 1129.9C348.7 1129.9 349.6 1130.8 349.6 1131.9L349.6 1139.5C349.6 1140.5 348.7 1141.4 347.7 1141.4L336.2 1141.4C335.2 1141.4 334.3 1140.5 334.3 1139.5L334.3 1131.9C334.3 1130.8 335.2 1129.9 336.2 1129.9ZM332.4 1135.7L334.3 1135.7M349.6 1135.7L351.5 1135.7M344.8 1134.7L344.8 1136.6M339.1 1134.7L339.1 1136.6"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M114.5 1172.8C114.5 1177.0 111.6 1179.0 108.1 1180.3C108.0 1180.3 107.8 1180.3 107.6 1180.2C104.1 1179.0 101.2 1177.0 101.2 1172.8L101.2 1166.9C101.2 1166.5 101.6 1166.1 102.0 1166.1C103.7 1166.1 105.8 1165.1 107.2 1163.8C107.6 1163.5 108.1 1163.5 108.5 1163.8C110.0 1165.1 112.0 1166.1 113.7 1166.1C114.2 1166.1 114.5 1166.5 114.5 1166.9ZM105.4 1171.9L107.0 1173.6L110.4 1170.3"/>
-<text x="125.5" y="1178.6" font-size="18" text-anchor="start" class="soft">evidence</text>
-<circle class="wf-chosen" cx="107.4" cy="1196.3" r="6.0"/>
-<text x="122.9" y="1203.0" font-size="18" text-anchor="start">supported</text>
-<circle class="wf-option" cx="107.4" cy="1220.6" r="6.0"/>
-<text x="122.9" y="1227.3" font-size="18" text-anchor="start" class="mute">uncertain</text>
-<circle class="wf-option" cx="107.4" cy="1245.0" r="6.0"/>
-<text x="122.9" y="1251.6" font-size="18" text-anchor="start" class="mute">contradicted</text>
-<line x1="225.5" y1="1089.6" x2="225.5" y2="1102.3" class="wf-flow"/>
-<path class="wf-flow-head" d="M225.5 1112.3L220.0 1101.3L231.0 1101.3Z"/>
-<rect x="85.9" y="1293.6" width="279.2" height="148.0" rx="3.6" class="wf-card"/>
-<path class="wf-python" style="stroke:none" d="M85.9 1329.4V1297.2Q85.9 1293.6 89.5 1293.6H361.5Q365.1 1293.6 365.1 1297.2V1329.4Z"/>
-<rect x="85.9" y="1293.6" width="279.2" height="148.0" rx="3.6" class="wf-outline"/>
-<circle class="wf-badge" cx="107.4" cy="1311.5" r="11.0"/>
-<text x="107.4" y="1317.5" font-size="16" text-anchor="middle" class="wf-white">4</text>
-<text x="126.5" y="1318.2" font-size="18" text-anchor="start">Decide</text>
-<path class="wf-icon wf-ink" stroke-width="1.81" d="M347.7 1315.4L351.5 1311.5L347.7 1307.7M336.2 1307.7L332.4 1311.5L336.2 1315.4M344.4 1303.9L339.6 1319.2"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M111.2 1342.2C110.3 1342.2 109.5 1343.0 109.5 1343.9L109.5 1348.9C109.5 1349.8 110.3 1350.6 111.2 1350.6C111.7 1350.6 112.0 1350.9 112.0 1351.4L112.0 1352.2C112.0 1353.2 111.3 1353.9 110.4 1353.9C109.9 1353.9 109.5 1354.3 109.5 1354.7L109.5 1356.4C109.5 1356.9 109.9 1357.2 110.4 1357.2C113.1 1357.2 115.4 1355.0 115.4 1352.2L115.4 1343.9C115.4 1343.0 114.6 1342.2 113.7 1342.2ZM102.0 1342.2C101.1 1342.2 100.3 1343.0 100.3 1343.9L100.3 1348.9C100.3 1349.8 101.1 1350.6 102.0 1350.6C102.5 1350.6 102.9 1350.9 102.9 1351.4L102.9 1352.2C102.9 1353.2 102.1 1353.9 101.2 1353.9C100.7 1353.9 100.3 1354.3 100.3 1354.7L100.3 1356.4C100.3 1356.9 100.7 1357.2 101.2 1357.2C103.9 1357.2 106.2 1355.0 106.2 1352.2L106.2 1343.9C106.2 1343.0 105.4 1342.2 104.5 1342.2Z"/>
-<text x="125.5" y="1356.4" font-size="18" text-anchor="start">source and quote</text>
-<path class="wf-icon wf-good" stroke-width="1.51" d="M351.2 1345.0L342.4 1353.7L338.5 1349.7"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M115.4 1368.2C115.4 1369.6 112.0 1370.7 107.9 1370.7C103.7 1370.7 100.3 1369.6 100.3 1368.2C100.3 1366.8 103.7 1365.7 107.9 1365.7C112.0 1365.7 115.4 1366.8 115.4 1368.2ZM100.3 1368.2L100.3 1379.9C100.3 1381.3 103.7 1382.4 107.9 1382.4C112.0 1382.4 115.4 1381.3 115.4 1379.9L115.4 1368.2M100.3 1374.1C100.3 1375.5 103.7 1376.6 107.9 1376.6C112.0 1376.6 115.4 1375.5 115.4 1374.1"/>
-<text x="125.5" y="1380.8" font-size="18" text-anchor="start">one record</text>
-<path class="wf-icon wf-good" stroke-width="1.51" d="M351.2 1369.3L342.4 1378.0L338.5 1374.1"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M114.5 1399.2C114.5 1403.4 111.6 1405.5 108.1 1406.7C108.0 1406.8 107.8 1406.8 107.6 1406.7C104.1 1405.5 101.2 1403.4 101.2 1399.2L101.2 1393.4C101.2 1392.9 101.6 1392.6 102.0 1392.6C103.7 1392.6 105.8 1391.6 107.2 1390.3C107.6 1390.0 108.1 1390.0 108.5 1390.3C110.0 1391.6 112.0 1392.6 113.7 1392.6C114.2 1392.6 114.5 1392.9 114.5 1393.4ZM105.4 1398.4L107.0 1400.1L110.4 1396.7"/>
-<text x="125.5" y="1405.1" font-size="18" text-anchor="start">supported</text>
-<path class="wf-icon wf-good" stroke-width="1.51" d="M351.2 1393.6L342.4 1402.4L338.5 1398.4"/>
-<path class="wf-icon wf-soft" stroke-width="1.59" d="M104.5 1414.4L104.5 1417.7M111.2 1414.4L111.2 1417.7M102.0 1416.1L113.7 1416.1C114.6 1416.1 115.4 1416.8 115.4 1417.7L115.4 1429.4C115.4 1430.4 114.6 1431.1 113.7 1431.1L102.0 1431.1C101.1 1431.1 100.3 1430.4 100.3 1429.4L100.3 1417.7C100.3 1416.8 101.1 1416.1 102.0 1416.1ZM100.3 1421.1L115.4 1421.1"/>
-<text x="125.5" y="1429.4" font-size="18" text-anchor="start">newer than CRM</text>
-<path class="wf-icon wf-bad" stroke-width="1.51" d="M349.6 1418.0L340.1 1427.5M340.1 1418.0L349.6 1427.5"/>
-<line x1="225.5" y1="1267.4" x2="225.5" y2="1280.1" class="wf-flow"/>
-<path class="wf-flow-head" d="M225.5 1290.1L220.0 1279.1L231.0 1279.1Z"/>
-<line x1="157.5" y1="1445.2" x2="157.5" y2="1457.9" class="wf-flow"/>
-<path class="wf-flow-head" d="M157.5 1467.9L152.0 1456.9L163.0 1456.9Z"/>
-<rect x="109.8" y="1471.4" width="95.5" height="85.9" rx="9.5" class="wf-card"/>
-<text x="157.5" y="1492.4" font-size="18" text-anchor="middle" class="soft">accept</text>
-<line x1="109.8" y1="1500.1" x2="205.2" y2="1500.1" class="wf-rule"/>
-<text x="157.5" y="1521.1" font-size="18" text-anchor="middle" class="soft">review</text>
-<path class="wf-chosen" style="stroke:none" d="M109.8 1528.7V1547.8Q109.8 1557.3 119.3 1557.3H195.7Q205.2 1557.3 205.2 1547.8V1528.7Z"/>
-<text x="157.5" y="1549.7" font-size="18" text-anchor="middle" class="wf-white">reject</text>
-<rect x="109.8" y="1471.4" width="95.5" height="85.9" rx="9.5" class="wf-outline"/>
-<line x1="208.8" y1="1485.8" x2="221.5" y2="1485.8" class="wf-ghost"/>
-<path class="wf-ghost-head" d="M231.5 1485.8L220.5 1491.2L220.5 1480.2Z"/>
-<rect x="235.1" y="1472.6" width="102.6" height="77.3" rx="4.8" class="wf-card"/>
-<path class="wf-table_head" style="stroke:none" d="M235.1 1498.9V1477.4Q235.1 1472.6 239.8 1472.6H332.9Q337.7 1472.6 337.7 1477.4V1498.9Z"/>
-<line x1="235.1" y1="1498.9" x2="337.7" y2="1498.9" class="wf-rule"/>
-<rect x="235.1" y="1472.6" width="102.6" height="77.3" rx="4.8" class="wf-outline"/>
-<path class="wf-icon wf-soft" stroke-width="1.48" d="M272.4 1480.5C272.4 1481.7 269.4 1482.7 265.6 1482.7C261.8 1482.7 258.8 1481.7 258.8 1480.5C258.8 1479.2 261.8 1478.2 265.6 1478.2C269.4 1478.2 272.4 1479.2 272.4 1480.5ZM258.8 1480.5L258.8 1491.0C258.8 1492.3 261.8 1493.3 265.6 1493.3C269.4 1493.3 272.4 1492.3 272.4 1491.0L272.4 1480.5M258.8 1485.8C258.8 1487.0 261.8 1488.0 265.6 1488.0C269.4 1488.0 272.4 1487.0 272.4 1485.8"/>
-<text x="299.5" y="1492.4" font-size="18" text-anchor="middle" class="soft">CRM</text>
-<text x="286.4" y="1518.7" font-size="18" text-anchor="middle">CEO</text>
-<text x="286.4" y="1542.5" font-size="18" text-anchor="middle">2026-10-01</text>
-<path class="wf-icon wf-good" stroke-width="1.78" d="M163.9 1585.0C163.9 1590.2 159.7 1594.4 154.5 1594.4C149.4 1594.4 145.2 1590.2 145.2 1585.0C145.2 1579.9 149.4 1575.7 154.5 1575.7C159.7 1575.7 163.9 1579.9 163.9 1585.0ZM151.7 1585.0L153.6 1586.9L157.3 1583.2"/>
-<text x="403.3" y="1591.9" font-size="18" text-anchor="end" class="soft">the CRM keeps the newer role</text>
-<polyline class="wf-flow" points="11.9,304.5 11.9,729.3 391.4,729.3 391.4,737.6"/>
-<line x1="11.9" y1="417.9" x2="34.1" y2="417.9" class="wf-flow"/>
-<path class="wf-flow-head" d="M44.1 417.9L33.1 423.4L33.1 412.4Z"/>
-<circle class="wf-flow-head" cx="11.9" cy="417.9" r="4.8"/>
-<polyline class="wf-flow" points="57.3,729.3 57.3,737.6"/>
-<circle class="wf-flow-head" cx="57.3" cy="729.3" r="4.8"/>
-<path class="wf-icon wf-ink" stroke-width="1.74" d="M41.4 758.5C45.0 760.4 49.4 759.3 51.8 756.1C54.2 752.8 53.8 748.3 50.9 745.4C48.1 742.5 43.5 742.2 40.3 744.6C37.0 747.0 35.9 751.4 37.8 755.0L36.0 760.4ZM42.4 748.5C42.9 747.2 44.2 746.5 45.5 746.7C46.8 746.9 47.8 748.1 47.8 749.4C47.8 751.2 45.0 752.1 45.0 752.1M45.1 755.8L45.1 755.8"/>
-<path class="wf-icon wf-ink" stroke-width="1.74" d="M72.2 742.1L64.0 742.1C62.9 742.1 62.1 742.9 62.1 743.9L62.1 758.5C62.1 759.6 62.9 760.4 64.0 760.4L74.9 760.4C75.9 760.4 76.8 759.6 76.8 758.5L76.8 746.7ZM71.3 742.1L71.3 745.7C71.3 746.7 72.1 747.6 73.1 747.6L76.8 747.6M67.6 748.5L65.8 748.5M73.1 752.1L65.8 752.1M73.1 755.8L65.8 755.8"/>
-<path class="wf-icon wf-ink" stroke-width="1.74" d="M399.6 744.8C399.6 746.3 395.9 747.6 391.4 747.6C386.8 747.6 383.1 746.3 383.1 744.8C383.1 743.3 386.8 742.1 391.4 742.1C395.9 742.1 399.6 743.3 399.6 744.8ZM383.1 744.8L383.1 757.6C383.1 759.1 386.8 760.4 391.4 760.4C395.9 760.4 399.6 759.1 399.6 757.6L399.6 744.8M383.1 751.2C383.1 752.7 386.8 754.0 391.4 754.0C395.9 754.0 399.6 752.7 399.6 751.2"/>
-<polyline class="wf-flow" points="57.3,765.1 57.3,1311.5"/>
-<line x1="57.3" y1="778.2" x2="72.3" y2="778.2" class="wf-flow"/>
-<path class="wf-flow-head" d="M82.3 778.2L71.3 783.7L71.3 772.7Z"/>
-<circle class="wf-flow-head" cx="57.3" cy="778.2" r="4.8"/>
-<line x1="57.3" y1="1133.8" x2="72.3" y2="1133.8" class="wf-flow"/>
-<path class="wf-flow-head" d="M82.3 1133.8L71.3 1139.3L71.3 1128.3Z"/>
-<circle class="wf-flow-head" cx="57.3" cy="1133.8" r="4.8"/>
-<line x1="57.3" y1="1311.5" x2="72.3" y2="1311.5" class="wf-flow"/>
-<path class="wf-flow-head" d="M82.3 1311.5L71.3 1317.0L71.3 1306.0Z"/>
-<polyline class="wf-flow" points="391.4,765.1 391.4,1311.5"/>
-<line x1="391.4" y1="956.0" x2="378.7" y2="956.0" class="wf-flow"/>
-<path class="wf-flow-head" d="M368.7 956.0L379.7 950.5L379.7 961.5Z"/>
-<circle class="wf-flow-head" cx="391.4" cy="956.0" r="4.8"/>
-<line x1="391.4" y1="1311.5" x2="378.7" y2="1311.5" class="wf-flow"/>
-<path class="wf-flow-head" d="M368.7 1311.5L379.7 1306.0L379.7 1317.0Z"/>
-<rect x="26.2" y="1623.2" width="35.8" height="26.2" rx="11.9" class="wf-model"/>
-<path class="wf-icon wf-ink" stroke-width="1.55" d="M44.1 1633.1L44.1 1629.8L40.9 1629.8M39.3 1633.1L49.0 1633.1C49.9 1633.1 50.7 1633.8 50.7 1634.7L50.7 1641.2C50.7 1642.1 49.9 1642.9 49.0 1642.9L39.3 1642.9C38.4 1642.9 37.6 1642.1 37.6 1641.2L37.6 1634.7C37.6 1633.8 38.4 1633.1 39.3 1633.1ZM36.0 1638.0L37.6 1638.0M50.7 1638.0L52.3 1638.0M46.6 1637.1L46.6 1638.8M41.7 1637.1L41.7 1638.8"/>
-<text x="74.0" y="1643.2" font-size="18" text-anchor="start">Model call</text>
-<rect x="191.8" y="1623.2" width="35.8" height="26.2" rx="3.6" class="wf-python"/>
-<path class="wf-icon wf-ink" stroke-width="1.55" d="M214.5 1639.6L217.8 1636.3L214.5 1633.1M204.8 1633.1L201.5 1636.3L204.8 1639.6M211.7 1629.8L207.6 1642.9"/>
-<text x="239.5" y="1643.2" font-size="18" text-anchor="start">Python code</text>
-<rect x="26.2" y="1658.3" width="31.0" height="20.5" rx="3.6" class="wf-fact"/>
-<text x="69.2" y="1675.5" font-size="18" text-anchor="start">The new fact from the source</text>
-<circle class="wf-chosen" cx="33.4" cy="1700.8" r="6.0"/>
-<text x="48.9" y="1707.7" font-size="18" text-anchor="start">The result in this case</text>
+<rect x="47.7" y="365.4" width="358.0" height="158.5" rx="14.3" class="wf-card"/>
+<path class="wf-model" style="stroke:none" d="M47.7 401.1V379.7Q47.7 365.4 62.0 365.4H391.4Q405.7 365.4 405.7 379.7V401.1Z"/>
+<text x="64.4" y="389.9" font-size="18" text-anchor="start">one model call for all four steps</text>
+<path class="wf-icon wf-ink" stroke-width="1.81" d="M382.5 379.4L382.5 375.6L378.7 375.6M376.8 379.4L388.3 379.4C389.3 379.4 390.2 380.3 390.2 381.3L390.2 389.0C390.2 390.0 389.3 390.9 388.3 390.9L376.8 390.9C375.8 390.9 374.9 390.0 374.9 389.0L374.9 381.3C374.9 380.3 375.8 379.4 376.8 379.4ZM373.0 385.2L374.9 385.2M390.2 385.2L392.1 385.2M385.4 384.2L385.4 386.1M379.7 384.2L379.7 386.1"/>
+<circle class="wf-open_badge" cx="69.2" cy="421.0" r="11.0"/>
+<text x="69.2" y="426.9" font-size="16" text-anchor="middle">1</text>
+<text x="88.3" y="427.6" font-size="18" text-anchor="start">Extract</text>
+<rect x="183.8" y="407.6" width="152.2" height="26.7" rx="3.6" class="wf-fact"/>
+<text x="192.1" y="427.6" font-size="18" text-anchor="start">COO</text>
+<text x="327.6" y="427.6" font-size="18" text-anchor="end">2025-09-12</text>
+<circle class="wf-open_badge" cx="69.2" cy="448.6" r="11.0"/>
+<text x="69.2" y="454.6" font-size="16" text-anchor="middle">2</text>
+<text x="88.3" y="455.3" font-size="18" text-anchor="start">Match</text>
+<circle class="wf-chosen" cx="193.3" cy="448.6" r="6.0"/>
+<text x="208.8" y="455.3" font-size="18" text-anchor="start">matched</text>
+<circle class="wf-open_badge" cx="69.2" cy="476.3" r="11.0"/>
+<text x="69.2" y="482.3" font-size="16" text-anchor="middle">3</text>
+<text x="88.3" y="483.0" font-size="18" text-anchor="start">Verify</text>
+<line x1="187.3" y1="476.3" x2="199.3" y2="476.3" class="wf-missing"/>
+<text x="208.8" y="483.0" font-size="18" text-anchor="start" class="mute">not returned</text>
+<circle class="wf-open_badge" cx="69.2" cy="504.0" r="11.0"/>
+<text x="69.2" y="510.0" font-size="16" text-anchor="middle">4</text>
+<text x="88.3" y="510.7" font-size="18" text-anchor="start">Decide</text>
+<line x1="187.3" y1="504.0" x2="199.3" y2="504.0" class="wf-missing"/>
+<text x="208.8" y="510.7" font-size="18" text-anchor="start" class="mute">no checks returned</text>
+<rect x="47.7" y="365.4" width="358.0" height="158.5" rx="14.3" class="wf-outline"/>
+<line x1="157.5" y1="527.4" x2="157.5" y2="540.1" class="wf-flow"/>
+<path class="wf-flow-head" d="M157.5 550.1L152.0 539.1L163.0 539.1Z"/>
+<rect x="109.8" y="553.6" width="95.5" height="85.9" rx="9.5" class="wf-card"/>
+<path class="wf-chosen" style="stroke:none" d="M109.8 582.3V563.2Q109.8 553.6 119.3 553.6H195.7Q205.2 553.6 205.2 563.2V582.3Z"/>
+<text x="157.5" y="574.6" font-size="18" text-anchor="middle" class="wf-white">accept</text>
+<text x="157.5" y="603.3" font-size="18" text-anchor="middle" class="soft">review</text>
+<line x1="109.8" y1="610.9" x2="205.2" y2="610.9" class="wf-rule"/>
+<text x="157.5" y="631.9" font-size="18" text-anchor="middle" class="soft">reject</text>
+<rect x="109.8" y="553.6" width="95.5" height="85.9" rx="9.5" class="wf-outline"/>
+<line x1="208.8" y1="568.0" x2="221.5" y2="568.0" class="wf-flow"/>
+<path class="wf-flow-head" d="M231.5 568.0L220.5 573.5L220.5 562.5Z"/>
+<rect x="235.1" y="554.8" width="102.6" height="77.3" rx="4.8" class="wf-card"/>
+<path class="wf-table_head" style="stroke:none" d="M235.1 581.1V559.6Q235.1 554.8 239.8 554.8H332.9Q337.7 554.8 337.7 559.6V581.1Z"/>
+<path class="wf-fact" style="stroke:none" d="M235.1 581.1V627.4Q235.1 632.1 239.8 632.1H332.9Q337.7 632.1 337.7 627.4V581.1Z"/>
+<line x1="235.1" y1="581.1" x2="337.7" y2="581.1" class="wf-rule"/>
+<rect x="235.1" y="554.8" width="102.6" height="77.3" rx="4.8" class="wf-outline"/>
+<path class="wf-icon wf-soft" stroke-width="1.48" d="M272.4 562.7C272.4 563.9 269.4 564.9 265.6 564.9C261.8 564.9 258.8 563.9 258.8 562.7C258.8 561.4 261.8 560.4 265.6 560.4C269.4 560.4 272.4 561.4 272.4 562.7ZM258.8 562.7L258.8 573.2C258.8 574.5 261.8 575.5 265.6 575.5C269.4 575.5 272.4 574.5 272.4 573.2L272.4 562.7M258.8 568.0C258.8 569.2 261.8 570.2 265.6 570.2C269.4 570.2 272.4 569.2 272.4 568.0"/>
+<text x="299.5" y="574.6" font-size="18" text-anchor="middle" class="soft">CRM</text>
+<text x="286.4" y="600.9" font-size="18" text-anchor="middle">COO</text>
+<text x="286.4" y="624.8" font-size="18" text-anchor="middle">2025-09-12</text>
+<path class="wf-icon wf-bad" stroke-width="1.78" d="M111.0 667.2C111.0 672.4 106.8 676.6 101.7 676.6C96.5 676.6 92.3 672.4 92.3 667.2C92.3 662.1 96.5 657.9 101.7 657.9C106.8 657.9 111.0 662.1 111.0 667.2ZM104.5 664.4L98.9 670.0M98.9 664.4L104.5 670.0"/>
+<text x="403.3" y="674.1" font-size="18" text-anchor="end" class="soft">the older role replaced the newer one</text>
+<rect x="26.2" y="708.8" width="393.8" height="952.2" rx="16.7" class="wf-panel"/>
+<text x="47.7" y="736.2" font-size="21" text-anchor="start">Staged</text>
+<text x="47.7" y="760.1" font-size="18" text-anchor="start" class="soft">two model calls and two Python steps</text>
+<rect x="85.9" y="813.8" width="279.2" height="148.0" rx="14.3" class="wf-card"/>
+<path class="wf-model" style="stroke:none" d="M85.9 849.5V828.1Q85.9 813.8 100.2 813.8H350.8Q365.1 813.8 365.1 828.1V849.5Z"/>
+<rect x="85.9" y="813.8" width="279.2" height="148.0" rx="14.3" class="wf-outline"/>
+<circle class="wf-badge" cx="107.4" cy="831.6" r="11.0"/>
+<text x="107.4" y="837.6" font-size="16" text-anchor="middle" class="wf-white">1</text>
+<text x="126.5" y="838.3" font-size="18" text-anchor="start">Extract</text>
+<path class="wf-icon wf-ink" stroke-width="1.81" d="M342.0 827.8L342.0 824.0L338.1 824.0M336.2 827.8L347.7 827.8C348.7 827.8 349.6 828.7 349.6 829.7L349.6 837.4C349.6 838.4 348.7 839.3 347.7 839.3L336.2 839.3C335.2 839.3 334.3 838.4 334.3 837.4L334.3 829.7C334.3 828.7 335.2 827.8 336.2 827.8ZM332.4 833.6L334.3 833.6M349.6 833.6L351.5 833.6M344.8 832.6L344.8 834.5M339.1 832.6L339.1 834.5"/>
+<rect x="93.1" y="882.0" width="162.3" height="48.7" rx="3.6" class="wf-fact"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M112.0 866.5C112.0 868.8 110.2 870.7 107.9 870.7C105.6 870.7 103.7 868.8 103.7 866.5C103.7 864.2 105.6 862.3 107.9 862.3C110.2 862.3 112.0 864.2 112.0 866.5ZM114.5 877.3C114.5 873.7 111.6 870.7 107.9 870.7C104.2 870.7 101.2 873.7 101.2 877.3"/>
+<text x="125.5" y="876.5" font-size="18" text-anchor="start">Lorenzo Mensah</text>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M111.2 900.9L111.2 887.5C111.2 886.6 110.5 885.8 109.5 885.8L106.2 885.8C105.3 885.8 104.5 886.6 104.5 887.5L104.5 900.9M101.2 889.2L114.5 889.2C115.5 889.2 116.2 889.9 116.2 890.8L116.2 899.2C116.2 900.1 115.5 900.9 114.5 900.9L101.2 900.9C100.3 900.9 99.5 900.1 99.5 899.2L99.5 890.8C99.5 889.9 100.3 889.2 101.2 889.2Z"/>
+<text x="125.5" y="900.9" font-size="18" text-anchor="start">COO</text>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M104.5 910.2L104.5 913.5M111.2 910.2L111.2 913.5M102.0 911.8L113.7 911.8C114.6 911.8 115.4 912.6 115.4 913.5L115.4 925.2C115.4 926.1 114.6 926.9 113.7 926.9L102.0 926.9C101.1 926.9 100.3 926.1 100.3 925.2L100.3 913.5C100.3 912.6 101.1 911.8 102.0 911.8ZM100.3 916.8L115.4 916.8"/>
+<text x="125.5" y="925.2" font-size="18" text-anchor="start">2025-09-12</text>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M111.2 935.3C110.3 935.3 109.5 936.1 109.5 937.0L109.5 942.0C109.5 942.9 110.3 943.7 111.2 943.7C111.7 943.7 112.0 944.1 112.0 944.5L112.0 945.4C112.0 946.3 111.3 947.0 110.4 947.0C109.9 947.0 109.5 947.4 109.5 947.9L109.5 949.5C109.5 950.0 109.9 950.4 110.4 950.4C113.1 950.4 115.4 948.1 115.4 945.4L115.4 937.0C115.4 936.1 114.6 935.3 113.7 935.3ZM102.0 935.3C101.1 935.3 100.3 936.1 100.3 937.0L100.3 942.0C100.3 942.9 101.1 943.7 102.0 943.7C102.5 943.7 102.9 944.1 102.9 944.5L102.9 945.4C102.9 946.3 102.1 947.0 101.2 947.0C100.7 947.0 100.3 947.4 100.3 947.9L100.3 949.5C100.3 950.0 100.7 950.4 101.2 950.4C103.9 950.4 106.2 948.1 106.2 945.4L106.2 937.0C106.2 936.1 105.4 935.3 104.5 935.3Z"/>
+<text x="125.5" y="949.5" font-size="18" text-anchor="start">exact quote</text>
+<rect x="85.9" y="991.5" width="279.2" height="148.0" rx="3.6" class="wf-card"/>
+<path class="wf-python" style="stroke:none" d="M85.9 1027.3V995.1Q85.9 991.5 89.5 991.5H361.5Q365.1 991.5 365.1 995.1V1027.3Z"/>
+<rect x="85.9" y="991.5" width="279.2" height="148.0" rx="3.6" class="wf-outline"/>
+<circle class="wf-badge" cx="107.4" cy="1009.4" r="11.0"/>
+<text x="107.4" y="1015.4" font-size="16" text-anchor="middle" class="wf-white">2</text>
+<text x="126.5" y="1016.1" font-size="18" text-anchor="start">Match</text>
+<path class="wf-icon wf-ink" stroke-width="1.81" d="M347.7 1013.2L351.5 1009.4L347.7 1005.6M336.2 1005.6L332.4 1009.4L336.2 1013.2M344.4 1001.8L339.6 1017.1"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M115.4 1041.8C115.4 1043.2 112.0 1044.3 107.9 1044.3C103.7 1044.3 100.3 1043.2 100.3 1041.8C100.3 1040.4 103.7 1039.3 107.9 1039.3C112.0 1039.3 115.4 1040.4 115.4 1041.8ZM100.3 1041.8L100.3 1053.5C100.3 1054.8 103.7 1056.0 107.9 1056.0C112.0 1056.0 115.4 1054.8 115.4 1053.5L115.4 1041.8M100.3 1047.6C100.3 1049.0 103.7 1050.1 107.9 1050.1C112.0 1050.1 115.4 1049.0 115.4 1047.6"/>
+<text x="125.5" y="1054.3" font-size="18" text-anchor="start" class="soft">CRM record</text>
+<circle class="wf-chosen" cx="107.4" cy="1072.0" r="6.0"/>
+<text x="122.9" y="1078.6" font-size="18" text-anchor="start">matched</text>
+<circle class="wf-option" cx="107.4" cy="1096.3" r="6.0"/>
+<text x="122.9" y="1103.0" font-size="18" text-anchor="start" class="mute">ambiguous</text>
+<circle class="wf-option" cx="107.4" cy="1120.6" r="6.0"/>
+<text x="122.9" y="1127.3" font-size="18" text-anchor="start" class="mute">new</text>
+<line x1="225.5" y1="965.3" x2="225.5" y2="978.0" class="wf-flow"/>
+<path class="wf-flow-head" d="M225.5 988.0L220.0 977.0L231.0 977.0Z"/>
+<rect x="85.9" y="1169.3" width="279.2" height="148.0" rx="14.3" class="wf-card"/>
+<path class="wf-model" style="stroke:none" d="M85.9 1205.1V1183.6Q85.9 1169.3 100.2 1169.3H350.8Q365.1 1169.3 365.1 1183.6V1205.1Z"/>
+<rect x="85.9" y="1169.3" width="279.2" height="148.0" rx="14.3" class="wf-outline"/>
+<circle class="wf-badge" cx="107.4" cy="1187.2" r="11.0"/>
+<text x="107.4" y="1193.2" font-size="16" text-anchor="middle" class="wf-white">3</text>
+<text x="126.5" y="1193.9" font-size="18" text-anchor="start">Verify</text>
+<path class="wf-icon wf-ink" stroke-width="1.81" d="M342.0 1183.4L342.0 1179.6L338.1 1179.6M336.2 1183.4L347.7 1183.4C348.7 1183.4 349.6 1184.3 349.6 1185.3L349.6 1192.9C349.6 1194.0 348.7 1194.9 347.7 1194.9L336.2 1194.9C335.2 1194.9 334.3 1194.0 334.3 1192.9L334.3 1185.3C334.3 1184.3 335.2 1183.4 336.2 1183.4ZM332.4 1189.1L334.3 1189.1M349.6 1189.1L351.5 1189.1M344.8 1188.2L344.8 1190.1M339.1 1188.2L339.1 1190.1"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M114.5 1226.2C114.5 1230.4 111.6 1232.5 108.1 1233.7C108.0 1233.8 107.8 1233.8 107.6 1233.7C104.1 1232.5 101.2 1230.4 101.2 1226.2L101.2 1220.4C101.2 1219.9 101.6 1219.6 102.0 1219.6C103.7 1219.6 105.8 1218.5 107.2 1217.3C107.6 1217.0 108.1 1217.0 108.5 1217.3C110.0 1218.6 112.0 1219.6 113.7 1219.6C114.2 1219.6 114.5 1219.9 114.5 1220.4ZM105.4 1225.4L107.0 1227.1L110.4 1223.7"/>
+<text x="125.5" y="1232.1" font-size="18" text-anchor="start" class="soft">evidence</text>
+<circle class="wf-chosen" cx="107.4" cy="1249.7" r="6.0"/>
+<text x="122.9" y="1256.4" font-size="18" text-anchor="start">supported</text>
+<circle class="wf-option" cx="107.4" cy="1274.1" r="6.0"/>
+<text x="122.9" y="1280.8" font-size="18" text-anchor="start" class="mute">uncertain</text>
+<circle class="wf-option" cx="107.4" cy="1298.4" r="6.0"/>
+<text x="122.9" y="1305.1" font-size="18" text-anchor="start" class="mute">contradicted</text>
+<line x1="225.5" y1="1143.1" x2="225.5" y2="1155.7" class="wf-flow"/>
+<path class="wf-flow-head" d="M225.5 1165.7L220.0 1154.7L231.0 1154.7Z"/>
+<rect x="85.9" y="1347.1" width="279.2" height="148.0" rx="3.6" class="wf-card"/>
+<path class="wf-python" style="stroke:none" d="M85.9 1382.9V1350.7Q85.9 1347.1 89.5 1347.1H361.5Q365.1 1347.1 365.1 1350.7V1382.9Z"/>
+<rect x="85.9" y="1347.1" width="279.2" height="148.0" rx="3.6" class="wf-outline"/>
+<circle class="wf-badge" cx="107.4" cy="1365.0" r="11.0"/>
+<text x="107.4" y="1371.0" font-size="16" text-anchor="middle" class="wf-white">4</text>
+<text x="126.5" y="1371.7" font-size="18" text-anchor="start">Decide</text>
+<path class="wf-icon wf-ink" stroke-width="1.81" d="M347.7 1368.8L351.5 1365.0L347.7 1361.2M336.2 1361.2L332.4 1365.0L336.2 1368.8M344.4 1357.4L339.6 1372.6"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M111.2 1395.7C110.3 1395.7 109.5 1396.4 109.5 1397.3L109.5 1402.3C109.5 1403.3 110.3 1404.0 111.2 1404.0C111.7 1404.0 112.0 1404.4 112.0 1404.9L112.0 1405.7C112.0 1406.6 111.3 1407.4 110.4 1407.4C109.9 1407.4 109.5 1407.7 109.5 1408.2L109.5 1409.9C109.5 1410.3 109.9 1410.7 110.4 1410.7C113.1 1410.7 115.4 1408.5 115.4 1405.7L115.4 1397.3C115.4 1396.4 114.6 1395.7 113.7 1395.7ZM102.0 1395.7C101.1 1395.7 100.3 1396.4 100.3 1397.3L100.3 1402.3C100.3 1403.3 101.1 1404.0 102.0 1404.0C102.5 1404.0 102.9 1404.4 102.9 1404.9L102.9 1405.7C102.9 1406.6 102.1 1407.4 101.2 1407.4C100.7 1407.4 100.3 1407.7 100.3 1408.2L100.3 1409.9C100.3 1410.3 100.7 1410.7 101.2 1410.7C103.9 1410.7 106.2 1408.5 106.2 1405.7L106.2 1397.3C106.2 1396.4 105.4 1395.7 104.5 1395.7Z"/>
+<text x="125.5" y="1409.9" font-size="18" text-anchor="start">source and quote</text>
+<path class="wf-icon wf-good" stroke-width="1.51" d="M351.2 1398.4L342.4 1407.2L338.5 1403.2"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M115.4 1421.7C115.4 1423.1 112.0 1424.2 107.9 1424.2C103.7 1424.2 100.3 1423.1 100.3 1421.7C100.3 1420.3 103.7 1419.2 107.9 1419.2C112.0 1419.2 115.4 1420.3 115.4 1421.7ZM100.3 1421.7L100.3 1433.4C100.3 1434.8 103.7 1435.9 107.9 1435.9C112.0 1435.9 115.4 1434.8 115.4 1433.4L115.4 1421.7M100.3 1427.5C100.3 1428.9 103.7 1430.0 107.9 1430.0C112.0 1430.0 115.4 1428.9 115.4 1427.5"/>
+<text x="125.5" y="1434.2" font-size="18" text-anchor="start">one record</text>
+<path class="wf-icon wf-good" stroke-width="1.51" d="M351.2 1422.8L342.4 1431.5L338.5 1427.5"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M114.5 1452.7C114.5 1456.9 111.6 1459.0 108.1 1460.2C108.0 1460.2 107.8 1460.2 107.6 1460.2C104.1 1459.0 101.2 1456.9 101.2 1452.7L101.2 1446.9C101.2 1446.4 101.6 1446.0 102.0 1446.0C103.7 1446.0 105.8 1445.0 107.2 1443.7C107.6 1443.4 108.1 1443.4 108.5 1443.7C110.0 1445.0 112.0 1446.0 113.7 1446.0C114.2 1446.0 114.5 1446.4 114.5 1446.9ZM105.4 1451.9L107.0 1453.5L110.4 1450.2"/>
+<text x="125.5" y="1458.5" font-size="18" text-anchor="start">supported</text>
+<path class="wf-icon wf-good" stroke-width="1.51" d="M351.2 1447.1L342.4 1455.8L338.5 1451.9"/>
+<path class="wf-icon wf-soft" stroke-width="1.59" d="M104.5 1467.9L104.5 1471.2M111.2 1467.9L111.2 1471.2M102.0 1469.5L113.7 1469.5C114.6 1469.5 115.4 1470.3 115.4 1471.2L115.4 1482.9C115.4 1483.8 114.6 1484.6 113.7 1484.6L102.0 1484.6C101.1 1484.6 100.3 1483.8 100.3 1482.9L100.3 1471.2C100.3 1470.3 101.1 1469.5 102.0 1469.5ZM100.3 1474.5L115.4 1474.5"/>
+<text x="125.5" y="1482.9" font-size="18" text-anchor="start">newer than CRM</text>
+<path class="wf-icon wf-bad" stroke-width="1.51" d="M349.6 1471.4L340.1 1481.0M340.1 1471.4L349.6 1481.0"/>
+<line x1="225.5" y1="1320.9" x2="225.5" y2="1333.5" class="wf-flow"/>
+<path class="wf-flow-head" d="M225.5 1343.5L220.0 1332.5L231.0 1332.5Z"/>
+<line x1="157.5" y1="1498.6" x2="157.5" y2="1511.3" class="wf-flow"/>
+<path class="wf-flow-head" d="M157.5 1521.3L152.0 1510.3L163.0 1510.3Z"/>
+<rect x="109.8" y="1524.9" width="95.5" height="85.9" rx="9.5" class="wf-card"/>
+<text x="157.5" y="1545.9" font-size="18" text-anchor="middle" class="soft">accept</text>
+<line x1="109.8" y1="1553.5" x2="205.2" y2="1553.5" class="wf-rule"/>
+<text x="157.5" y="1574.5" font-size="18" text-anchor="middle" class="soft">review</text>
+<path class="wf-chosen" style="stroke:none" d="M109.8 1582.2V1601.2Q109.8 1610.8 119.3 1610.8H195.7Q205.2 1610.8 205.2 1601.2V1582.2Z"/>
+<text x="157.5" y="1603.2" font-size="18" text-anchor="middle" class="wf-white">reject</text>
+<rect x="109.8" y="1524.9" width="95.5" height="85.9" rx="9.5" class="wf-outline"/>
+<line x1="208.8" y1="1539.2" x2="221.5" y2="1539.2" class="wf-ghost"/>
+<path class="wf-ghost-head" d="M231.5 1539.2L220.5 1544.7L220.5 1533.7Z"/>
+<rect x="235.1" y="1526.1" width="102.6" height="77.3" rx="4.8" class="wf-card"/>
+<path class="wf-table_head" style="stroke:none" d="M235.1 1552.3V1530.9Q235.1 1526.1 239.8 1526.1H332.9Q337.7 1526.1 337.7 1530.9V1552.3Z"/>
+<line x1="235.1" y1="1552.3" x2="337.7" y2="1552.3" class="wf-rule"/>
+<rect x="235.1" y="1526.1" width="102.6" height="77.3" rx="4.8" class="wf-outline"/>
+<path class="wf-icon wf-soft" stroke-width="1.48" d="M272.4 1533.9C272.4 1535.2 269.4 1536.2 265.6 1536.2C261.8 1536.2 258.8 1535.2 258.8 1533.9C258.8 1532.7 261.8 1531.6 265.6 1531.6C269.4 1531.6 272.4 1532.7 272.4 1533.9ZM258.8 1533.9L258.8 1544.5C258.8 1545.7 261.8 1546.8 265.6 1546.8C269.4 1546.8 272.4 1545.7 272.4 1544.5L272.4 1533.9M258.8 1539.2C258.8 1540.5 261.8 1541.5 265.6 1541.5C269.4 1541.5 272.4 1540.5 272.4 1539.2"/>
+<text x="299.5" y="1545.9" font-size="18" text-anchor="middle" class="soft">CRM</text>
+<text x="286.4" y="1572.1" font-size="18" text-anchor="middle">CEO</text>
+<text x="286.4" y="1596.0" font-size="18" text-anchor="middle">2026-10-01</text>
+<path class="wf-icon wf-good" stroke-width="1.78" d="M163.9 1638.5C163.9 1643.6 159.7 1647.8 154.5 1647.8C149.4 1647.8 145.2 1643.6 145.2 1638.5C145.2 1633.3 149.4 1629.1 154.5 1629.1C159.7 1629.1 163.9 1633.3 163.9 1638.5ZM151.7 1638.5L153.6 1640.3L157.3 1636.6"/>
+<text x="403.3" y="1645.4" font-size="18" text-anchor="end" class="soft">the CRM keeps the newer role</text>
+<polyline class="wf-flow" points="11.9,304.5 11.9,782.7 391.4,782.7 391.4,791.1"/>
+<line x1="11.9" y1="444.6" x2="34.1" y2="444.6" class="wf-flow"/>
+<path class="wf-flow-head" d="M44.1 444.6L33.1 450.1L33.1 439.1Z"/>
+<circle class="wf-flow-head" cx="11.9" cy="444.6" r="4.8"/>
+<polyline class="wf-flow" points="57.3,782.7 57.3,791.1"/>
+<circle class="wf-flow-head" cx="57.3" cy="782.7" r="4.8"/>
+<path class="wf-icon wf-ink" stroke-width="1.74" d="M41.4 812.0C45.0 813.9 49.4 812.8 51.8 809.5C54.2 806.2 53.8 801.7 50.9 798.9C48.1 796.0 43.5 795.6 40.3 798.0C37.0 800.4 35.9 804.8 37.8 808.4L36.0 813.8ZM42.4 801.9C42.9 800.7 44.2 799.9 45.5 800.1C46.8 800.4 47.8 801.5 47.8 802.9C47.8 804.7 45.0 805.6 45.0 805.6M45.1 809.3L45.1 809.3"/>
+<path class="wf-icon wf-ink" stroke-width="1.74" d="M72.2 795.5L64.0 795.5C62.9 795.5 62.1 796.4 62.1 797.4L62.1 812.0C62.1 813.0 62.9 813.8 64.0 813.8L74.9 813.8C75.9 813.8 76.8 813.0 76.8 812.0L76.8 800.1ZM71.3 795.5L71.3 799.2C71.3 800.2 72.1 801.0 73.1 801.0L76.8 801.0M67.6 801.9L65.8 801.9M73.1 805.6L65.8 805.6M73.1 809.3L65.8 809.3"/>
+<path class="wf-icon wf-ink" stroke-width="1.74" d="M399.6 798.3C399.6 799.8 395.9 801.0 391.4 801.0C386.8 801.0 383.1 799.8 383.1 798.3C383.1 796.8 386.8 795.5 391.4 795.5C395.9 795.5 399.6 796.8 399.6 798.3ZM383.1 798.3L383.1 811.1C383.1 812.6 386.8 813.8 391.4 813.8C395.9 813.8 399.6 812.6 399.6 811.1L399.6 798.3M383.1 804.7C383.1 806.2 386.8 807.4 391.4 807.4C395.9 807.4 399.6 806.2 399.6 804.7"/>
+<polyline class="wf-flow" points="57.3,818.5 57.3,1365.0"/>
+<line x1="57.3" y1="831.6" x2="72.3" y2="831.6" class="wf-flow"/>
+<path class="wf-flow-head" d="M82.3 831.6L71.3 837.1L71.3 826.1Z"/>
+<circle class="wf-flow-head" cx="57.3" cy="831.6" r="4.8"/>
+<line x1="57.3" y1="1187.2" x2="72.3" y2="1187.2" class="wf-flow"/>
+<path class="wf-flow-head" d="M82.3 1187.2L71.3 1192.7L71.3 1181.7Z"/>
+<circle class="wf-flow-head" cx="57.3" cy="1187.2" r="4.8"/>
+<line x1="57.3" y1="1365.0" x2="72.3" y2="1365.0" class="wf-flow"/>
+<path class="wf-flow-head" d="M82.3 1365.0L71.3 1370.5L71.3 1359.5Z"/>
+<polyline class="wf-flow" points="391.4,818.5 391.4,1365.0"/>
+<line x1="391.4" y1="1009.4" x2="378.7" y2="1009.4" class="wf-flow"/>
+<path class="wf-flow-head" d="M368.7 1009.4L379.7 1003.9L379.7 1014.9Z"/>
+<circle class="wf-flow-head" cx="391.4" cy="1009.4" r="4.8"/>
+<line x1="391.4" y1="1365.0" x2="378.7" y2="1365.0" class="wf-flow"/>
+<path class="wf-flow-head" d="M368.7 1365.0L379.7 1359.5L379.7 1370.5Z"/>
+<rect x="26.2" y="1676.7" width="35.8" height="26.2" rx="11.9" class="wf-model"/>
+<path class="wf-icon wf-ink" stroke-width="1.55" d="M44.1 1686.5L44.1 1683.3L40.9 1683.3M39.3 1686.5L49.0 1686.5C49.9 1686.5 50.7 1687.3 50.7 1688.2L50.7 1694.7C50.7 1695.6 49.9 1696.3 49.0 1696.3L39.3 1696.3C38.4 1696.3 37.6 1695.6 37.6 1694.7L37.6 1688.2C37.6 1687.3 38.4 1686.5 39.3 1686.5ZM36.0 1691.4L37.6 1691.4M50.7 1691.4L52.3 1691.4M46.6 1690.6L46.6 1692.2M41.7 1690.6L41.7 1692.2"/>
+<text x="74.0" y="1696.7" font-size="18" text-anchor="start">Model call</text>
+<rect x="191.8" y="1676.7" width="35.8" height="26.2" rx="3.6" class="wf-python"/>
+<path class="wf-icon wf-ink" stroke-width="1.55" d="M214.5 1693.0L217.8 1689.8L214.5 1686.5M204.8 1686.5L201.5 1689.8L204.8 1693.0M211.7 1683.3L207.6 1696.3"/>
+<text x="239.5" y="1696.7" font-size="18" text-anchor="start">Python code</text>
+<rect x="26.2" y="1711.7" width="31.0" height="20.5" rx="3.6" class="wf-fact"/>
+<text x="69.2" y="1728.9" font-size="18" text-anchor="start">The new fact from the source</text>
+<circle class="wf-chosen" cx="33.4" cy="1754.2" r="6.0"/>
+<text x="48.9" y="1761.1" font-size="18" text-anchor="start">The result in this case</text>
 </svg>

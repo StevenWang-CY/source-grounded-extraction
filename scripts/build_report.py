@@ -748,10 +748,11 @@ def main():
             workflow_figure(normal, bold),
             f"<b>{fig('workflows')}.</b> One test case in both workflows. The source reports a role that is "
             "older than the one in the CRM, so the update should be rejected. Both workflows extracted the "
-            "same fact and matched the same record. Direct then accepted the update, which replaced the "
-            "newer role. Staged compared the two dates in Python and rejected it. In staged, the lines show "
-            "which parts of the case each step reads. A filled dot or a dark row marks the result this case "
-            "got, and the faint arrow means that nothing was written.",
+            "same fact and matched the same record. Direct's one response gave no evidence label and no "
+            "checks, and it accepted the update, which replaced the newer role. Staged compared the two "
+            "dates in Python and rejected it. In staged, the lines show which parts of the case each step "
+            "reads. A filled dot or a dark row marks the result this case got, and the faint arrow means "
+            "that nothing was written.",
         ),
         p(
             "I based the staged design on earlier work. Wu et al. [3] split a task into chained steps with "

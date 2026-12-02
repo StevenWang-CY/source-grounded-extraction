@@ -10,7 +10,7 @@ simulated in memory.
 
 <picture>
   <source media="(max-width: 767px)" srcset="../assets/fig-workflows-narrow.svg">
-  <img src="../assets/fig-workflows.svg" width="100%" alt="One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. It accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.">
+  <img src="../assets/fig-workflows.svg" width="100%" alt="One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. Its one response returned the fact and a match to one record, with no evidence label and no checks, and it accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.">
 </picture>
 
 Both workflows take a case through the same four steps: extract the fact, match it to a CRM
@@ -23,9 +23,10 @@ as-of date and whether the task asks for a current fact or a historical one.
 
 The figure follows test case `scenario-05-3` as it ran in `results/test`. Its source reports a
 role that is older than the one in the CRM, so the answer key says to reject the update. Both
-workflows extracted the same fact and matched the same record. Direct accepted the update, which
-replaced the newer role. Staged rejected it when the decision rules compared the two dates. The
-figure quotes the sentence that states the fact. Direct quoted exactly those words, and staged
+workflows extracted the same fact and matched the same record. Direct's one response has no
+evidence label and lists no checks, and it accepted the update, which replaced the newer role.
+Staged rejected it when the decision rules compared the two dates. The figure quotes the
+sentence that states the fact. Direct quoted exactly those words, and staged
 quoted the whole source. `tests/test_figure.py` checks every value in the figure against the
 saved run, and `scripts/demo.py` prints the same case.
 

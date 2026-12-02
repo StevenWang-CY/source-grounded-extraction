@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 613" width="1120" height="613" role="img">
-<desc>One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. It accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.</desc>
+<desc>One test case followed through the two workflows. The case has a request for the role of Lorenzo Mensah, a source that says Lorenzo Mensah took up the COO post on September 12, 2025, and a CRM record with the role CEO since October 1, 2026. Direct asks one model call to extract, match, verify, and decide. Its one response returned the fact and a match to one record, with no evidence label and no checks, and it accepted the update, so the older role replaced the newer one. Staged runs the same four steps one after another. Extract is a model call that reads the request and the source. Match is Python code that reads the CRM and found one record. Verify is a model call that reads the request and the source and found the evidence supported. Decide is Python code that reads all of it. Its checks passed for the source and the quote, the single record, and the support, and failed because the role is not newer than the one in the CRM. Staged rejected the update, so the CRM keeps the newer role.</desc>
 <style>@font-face{font-family:'STIX Two Text';src:url(data:font/woff;base64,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) format('woff')}
 svg{font-family:'STIX Two Text',serif;font-size:21px}
 text{fill:#1f2328}
@@ -47,9 +47,12 @@ text{fill:#e6edf3}
 .wf-outline{fill:none;stroke:#27334a;stroke-width:1.5}
 .wf-fact{fill:#f6c292}
 .wf-badge{fill:#27334a}
+.wf-open_badge{fill:#ffffff;stroke:#27334a;stroke-width:1.4}
 .wf-chosen{fill:#27334a;stroke:#27334a;stroke-width:1.7}
 .wf-option{fill:#ffffff;stroke:#8a94a1;stroke-width:1.7}
 .wf-rule{stroke:#98a2ac;stroke-width:1.2}
+.wf-divider{stroke:#98a2ac;stroke-width:1.4;stroke-dasharray:1.4 4.1;stroke-linecap:round}
+.wf-missing{stroke:#7c8591;stroke-width:2.2}
 .wf-flow{fill:none;stroke:#8aa4c4;stroke-width:3.4;stroke-linejoin:round}
 .wf-flow-head{fill:#8aa4c4}
 .wf-ghost{fill:none;stroke:#c3cedb;stroke-width:3.4;stroke-dasharray:5.3 4.3}
@@ -71,9 +74,12 @@ text{fill:#e6edf3}
 .wf-outline{stroke:#c9d1d9}
 .wf-fact{fill:#7b4a20}
 .wf-badge{fill:#c9d1d9}
+.wf-open_badge{fill:#0d1117;stroke:#c9d1d9}
 .wf-chosen{fill:#c9d1d9;stroke:#c9d1d9}
 .wf-option{fill:#0d1117;stroke:#8b949e}
 .wf-rule{stroke:#8b949e}
+.wf-divider{stroke:#8b949e}
+.wf-missing{stroke:#9198a1}
 .wf-flow{stroke:#506b8c}
 .wf-flow-head{fill:#506b8c}
 .wf-ghost{stroke:#333d4b}
@@ -115,16 +121,34 @@ text{fill:#e6edf3}
 <text x="119.6" y="166.3" font-size="18" text-anchor="start" class="soft">one model call for all four steps</text>
 <path class="wf-icon wf-bad" stroke-width="1.78" d="M810.9 159.4C810.9 164.6 806.7 168.8 801.6 168.8C796.4 168.8 792.2 164.6 792.2 159.4C792.2 154.2 796.4 150.0 801.6 150.0C806.7 150.0 810.9 154.2 810.9 159.4ZM804.4 156.6L798.8 162.2M798.8 156.6L804.4 162.2"/>
 <text x="1103.2" y="166.3" font-size="18" text-anchor="end" class="soft">the older role replaced the newer one</text>
-<rect x="52.6" y="189.1" width="790.9" height="76.6" rx="21.5" class="wf-model"/>
-<path class="wf-icon wf-ink" stroke-width="2.08" d="M80.2 223.0L80.2 218.6L75.8 218.6M73.6 223.0L86.8 223.0C88.0 223.0 88.9 223.9 88.9 225.2L88.9 233.9C88.9 235.1 88.0 236.1 86.8 236.1L73.6 236.1C72.4 236.1 71.4 235.1 71.4 233.9L71.4 225.2C71.4 223.9 72.4 223.0 73.6 223.0ZM69.2 229.5L71.4 229.5M88.9 229.5L91.1 229.5M83.5 228.4L83.5 230.6M76.9 228.4L76.9 230.6"/>
-<rect x="102.9" y="210.6" width="105.3" height="33.5" rx="7.2" class="wf-chip"/>
-<text x="155.6" y="234.1" font-size="18" text-anchor="middle">Extract</text>
-<rect x="295.6" y="210.6" width="105.3" height="33.5" rx="7.2" class="wf-chip"/>
-<text x="348.2" y="234.1" font-size="18" text-anchor="middle">Match</text>
-<rect x="475.0" y="210.6" width="105.3" height="33.5" rx="7.2" class="wf-chip"/>
-<text x="527.7" y="234.1" font-size="18" text-anchor="middle">Verify</text>
-<rect x="685.6" y="210.6" width="105.3" height="33.5" rx="7.2" class="wf-chip"/>
-<text x="738.3" y="234.1" font-size="18" text-anchor="middle">Decide</text>
+<rect x="67.0" y="189.1" width="776.6" height="76.6" rx="14.4" class="wf-card"/>
+<path class="wf-model" style="stroke:none" d="M67.0 225.0V203.4Q67.0 189.1 81.4 189.1H829.2Q843.6 189.1 843.6 203.4V225.0Z"/>
+<circle class="wf-open_badge" cx="88.5" cy="207.0" r="11.0"/>
+<text x="88.5" y="213.0" font-size="16" text-anchor="middle">1</text>
+<text x="107.7" y="213.7" font-size="18" text-anchor="start">Extract</text>
+<rect x="79.0" y="231.9" width="152.3" height="26.8" rx="3.6" class="wf-fact"/>
+<text x="87.4" y="252.0" font-size="18" text-anchor="start">COO</text>
+<text x="222.9" y="252.0" font-size="18" text-anchor="end">2025-09-12</text>
+<circle class="wf-open_badge" cx="295.6" cy="207.0" r="11.0"/>
+<text x="295.6" y="213.0" font-size="16" text-anchor="middle">2</text>
+<text x="314.7" y="213.7" font-size="18" text-anchor="start">Match</text>
+<line x1="259.1" y1="232.1" x2="259.1" y2="258.5" class="wf-divider"/>
+<circle class="wf-chosen" cx="295.6" cy="245.3" r="6.0"/>
+<text x="311.1" y="252.0" font-size="18" text-anchor="start">matched</text>
+<circle class="wf-open_badge" cx="473.8" cy="207.0" r="11.0"/>
+<text x="473.8" y="213.0" font-size="16" text-anchor="middle">3</text>
+<text x="493.0" y="213.7" font-size="18" text-anchor="start">Verify</text>
+<line x1="437.4" y1="232.1" x2="437.4" y2="258.5" class="wf-divider"/>
+<line x1="467.9" y1="245.3" x2="479.8" y2="245.3" class="wf-missing"/>
+<text x="489.4" y="252.0" font-size="18" text-anchor="start" class="mute">not returned</text>
+<circle class="wf-open_badge" cx="654.5" cy="207.0" r="11.0"/>
+<text x="654.5" y="213.0" font-size="16" text-anchor="middle">4</text>
+<text x="673.7" y="213.7" font-size="18" text-anchor="start">Decide</text>
+<line x1="618.0" y1="232.1" x2="618.0" y2="258.5" class="wf-divider"/>
+<line x1="648.5" y1="245.3" x2="660.5" y2="245.3" class="wf-missing"/>
+<text x="670.1" y="252.0" font-size="18" text-anchor="start" class="mute">no checks returned</text>
+<path class="wf-icon wf-ink" stroke-width="1.82" d="M820.4 203.2L820.4 199.4L816.5 199.4M814.6 203.2L826.1 203.2C827.2 203.2 828.0 204.0 828.0 205.1L828.0 212.8C828.0 213.8 827.2 214.7 826.1 214.7L814.6 214.7C813.6 214.7 812.7 213.8 812.7 212.8L812.7 205.1C812.7 204.0 813.6 203.2 814.6 203.2ZM810.8 208.9L812.7 208.9M828.0 208.9L829.9 208.9M823.2 208.0L823.2 209.9M817.5 208.0L817.5 209.9"/>
+<rect x="67.0" y="189.1" width="776.6" height="76.6" rx="14.4" class="wf-outline"/>
 <line x1="847.2" y1="227.4" x2="859.9" y2="227.4" class="wf-flow"/>
 <path class="wf-flow-head" d="M869.9 227.4L858.9 232.9L858.9 221.9Z"/>
 <rect x="873.5" y="184.3" width="95.7" height="86.2" rx="9.6" class="wf-card"/>
@@ -242,8 +266,8 @@ text{fill:#e6edf3}
 <text x="1050.6" y="481.7" font-size="18" text-anchor="middle">2026-10-01</text>
 <polyline class="wf-flow" points="14.4,123.2 14.4,554.0 37.1,554.0"/>
 <polyline class="wf-flow" points="14.4,353.0 37.1,353.0"/>
-<line x1="14.4" y1="227.4" x2="39.1" y2="227.4" class="wf-flow"/>
-<path class="wf-flow-head" d="M49.1 227.4L38.1 232.9L38.1 221.9Z"/>
+<line x1="14.4" y1="227.4" x2="53.4" y2="227.4" class="wf-flow"/>
+<path class="wf-flow-head" d="M63.4 227.4L52.4 232.9L52.4 221.9Z"/>
 <circle class="wf-flow-head" cx="14.4" cy="227.4" r="4.8"/>
 <circle class="wf-flow-head" cx="14.4" cy="353.0" r="4.8"/>
 <path class="wf-icon wf-ink" stroke-width="1.74" d="M49.1 360.3C52.7 362.2 57.2 361.1 59.6 357.8C62.0 354.6 61.6 350.0 58.7 347.1C55.9 344.3 51.3 343.9 48.0 346.3C44.7 348.7 43.7 353.1 45.5 356.8L43.7 362.2ZM50.2 350.2C50.7 349.0 52.0 348.2 53.3 348.4C54.6 348.7 55.6 349.8 55.6 351.2C55.6 353.0 52.8 353.9 52.8 353.9M52.9 357.6L52.9 357.6"/>
