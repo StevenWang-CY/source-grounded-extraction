@@ -1,4 +1,4 @@
-"""Build the analysis behind the reports from the saved runs.
+"""Build the analysis behind the report from the saved runs.
 
 Nothing here calls the model. It writes one JSON file and one page of tables per split in
 results/analysis (development, test, second-test), and comparisons.json with the runs that
@@ -164,7 +164,7 @@ SPLITS = {
         "verifier_check": "verifier-check-second-test",
     },
 }
-# Staged before and after the fixes, on the same machine.
+# Staged before and after the fixes, on the same computer.
 FIXES = {
     "development": ("development-rerun", "fixes-development"),
     "test": ("test", "fixes-test"),
@@ -185,10 +185,7 @@ ONE_CALL = {
     ),
     "Direct with thinking": (
         "direct",
-        {
-            "development": "variants/thinking-development",
-            "second-test": "variants/thinking-second-test",
-        },
+        {"second-test": "variants/thinking-second-test"},
     ),
     "Guided direct": (
         "guided",
@@ -521,17 +518,6 @@ def same_responses(first: dict, second: dict) -> bool:
     return [c["text"] for c in first["calls"]] == [c["text"] for c in second["calls"]]
 
 
-def same_outcome(first: dict, second: dict) -> bool:
-    """The same validity, candidate, record match, and decision. Free-text reasons may differ."""
-    a, b = first["prediction"], second["prediction"]
-    return (
-        (first["error"] is None) == (second["error"] is None)
-        and a.get("candidate") == b.get("candidate")
-        and a["decision"] == b["decision"]
-        and all(a["resolution"].get(k) == b["resolution"].get(k) for k in ("status", "entity_id"))
-    )
-
-
 def by_key(results: list[dict]) -> dict:
     return {(r["case_id"], r["strategy"], r["repeat"]): r for r in results}
 
@@ -542,15 +528,6 @@ def repeats(saved: list[dict]) -> dict:
     repeated = [r for key, r in runs.items() if key[2] == 1]
     same = sum(same_responses(r, runs[r["case_id"], r["strategy"], 0]) for r in repeated)
     return {"repeated": len(repeated), "same": same}
-
-
-def across_machines(saved: list[dict], rerun: list[dict]) -> dict:
-    first, second = by_key(saved), by_key(rerun)
-    return {
-        "executions": len(first),
-        "same_responses": sum(same_responses(r, second[k]) for k, r in first.items()),
-        "same_outcomes": sum(same_outcome(r, second[k]) for k, r in first.items()),
-    }
 
 
 def analyze_split(name: str) -> dict:
@@ -597,17 +574,10 @@ def analyze_split(name: str) -> dict:
         "repeats": repeats(run.saved),
     }
     if name == "development":
-        # The development split was also run on a second Mac, and its answer key was revised once.
-        second = Run(RESULTS / "development-rerun")
+        # The development answer key was revised once. The first scores stay beside the run.
         original = json.loads((run.directory / "summary.json").read_text())["overall"]
-        analysis |= {
-            "original_answer_key": {m: original[m]["correct_accepted_updates"] for m in METHODS},
-            "variants_second_run": stage_chain(second),
-            "second_run": {
-                m: {**measures(second.rows(m)), **cost(second.rows(m))} for m in METHODS
-            },
-            "repeats_second_run": repeats(second.saved),
-            "across_machines": across_machines(run.saved, second.saved),
+        analysis["original_answer_key"] = {
+            m: original[m]["correct_accepted_updates"] for m in METHODS
         }
     return analysis
 
@@ -889,12 +859,6 @@ def split_markdown(a: dict) -> str:
             ],
         ),
     ]
-    if "variants_second_run" in a:
-        lines += [
-            "The same steps on the second Mac:",
-            "",
-            *table(VARIANT_HEADER, list(map(variant_cells, a["variants_second_run"]))),
-        ]
     lines += [
         "## Review/reject cases",
         "",
@@ -946,14 +910,6 @@ def split_markdown(a: dict) -> str:
         f"Repeated executions matched their first response in {a['repeats']['same']} of "
         f"{a['repeats']['repeated']}.",
     ]
-    if "across_machines" in a:
-        c = a["across_machines"]
-        lines.append(
-            f"On the second Mac the repeats matched in {a['repeats_second_run']['same']} of "
-            f"{a['repeats_second_run']['repeated']}. Across the two Macs, {c['same_responses']} of "
-            f"{c['executions']} executions gave identical responses, and {c['same_outcomes']} gave "
-            "the same candidate, match, and decision."
-        )
     return "\n".join(lines) + "\n"
 
 
@@ -969,9 +925,9 @@ def comparisons_markdown(c: dict) -> str:
         "",
         "## The staged workflow before and after the four fixes",
         "",
-        "Before is workflow 3 and after is workflow 4, on the same machine. Development and test are "
+        "Before is workflow 3 and after is workflow 4, on the same computer. Development and test are "
         "the cases the fixes were written from, and the second test set was built afterwards. "
-        "Development before the fixes is the rerun on the M5 Max, so it differs slightly from the "
+        "Development before the fixes is a rerun on that computer, so it differs slightly from the "
         "October run in the development table.",
         "",
     ]
@@ -1062,8 +1018,8 @@ def comparisons_markdown(c: dict) -> str:
         "## One-call workflows with Qwen3-4B",
         "",
         "Staged is the fixed workflow (workflow 4) on development and the second test set, and the "
-        "workflow as tested (workflow 3) on the test set. Direct with thinking was not run on the "
-        "test set.",
+        "workflow as tested (workflow 3) on the test set. Direct with thinking is on the second test "
+        "set only.",
         "",
     ]
     for split, rows in c["one_call"].items():

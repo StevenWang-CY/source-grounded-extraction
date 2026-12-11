@@ -86,7 +86,7 @@ expected decisions, and model responses did not change.
 | Correct writes / accept decisions | 27/57 | 29/57 | 23/31 | 26/31 |
 | Useful updates written | 27/38 | 29/38 | 23/38 | 26/38 |
 
-The reports use the reviewed answers, which are in `results/development/reviewed/`. The original
+The report uses the reviewed answers, which are in `results/development/reviewed/`. The original
 answers and scores stay in `results/development/`.
 
 The answer keys of the test set and the second test set were not changed after their runs. On

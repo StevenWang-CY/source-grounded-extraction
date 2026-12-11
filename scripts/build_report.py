@@ -13,6 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    CondPageBreak,
     HRFlowable,
     KeepTogether,
     Paragraph,
@@ -181,6 +182,10 @@ def styles(normal, bold):
             spaceBefore=9,
             spaceAfter=3,
             keepWithNext=1,
+        ),
+        # A heading whose first paragraph is long enough to continue on the next page.
+        "section_open": style(
+            "SectionOpen", bold, fontSize=11.5, leading=14, spaceBefore=9, spaceAfter=3
         ),
         "body": style(
             "Body", fontSize=10, leading=12.4, spaceAfter=5, allowWidows=0, allowOrphans=0
@@ -793,8 +798,8 @@ def main():
         p(
             "<b>Model and runs.</b> Both workflows use Qwen3-4B [18] in 4-bit form on MLX [19], with greedy "
             "decoding, thinking turned off, and a 512-token limit. I ran each workflow once on each case in a "
-            "shuffled order, and ran six cases per set a second time to check consistency. Each execution "
-            "starts from a fresh copy of the CRM, and the model never sees the answer keys."
+            "shuffled order. I also ran six cases per set a second time, and the responses were the same. Each "
+            "execution starts from a fresh copy of the CRM, and the model never sees the answer keys."
         ),
         p(
             f"<b>Experiments.</b> Each experiment asks one question ({tab('experiments')}). Experiment 1 is the "
@@ -962,7 +967,7 @@ def main():
         ),
         captioned(
             f"<b>{tab('fixes')}.</b> The staged workflow before and after the four fixes, on the same computer. "
-            f"Development before the fixes is the rerun on that computer, so it differs slightly from "
+            f"Development before the fixes is a rerun on that computer, so it differs slightly from "
             f"{fig('results')}.",
             table(fix_table, [150, 78, 62, 70, 58, 50]),
         ),
@@ -1048,15 +1053,7 @@ def main():
             "intervals. Staged is the workflow as first tested.",
             table(pooled_table, [156, 104, 104, 104]),
         ),
-        p("Consistency and cost", "section"),
-        p(
-            "The cases that I ran twice gave the same responses both times, in all 12 repeats on each of the "
-            "three sets. The computer did make a difference, though. I ran the development set on two "
-            f"computers, and {dev['across_machines']['same_responses']} of the "
-            f"{dev['across_machines']['executions']} executions gave identical responses, while "
-            f"{dev['across_machines']['same_outcomes']} ended with the same candidate, match, and decision. No "
-            "main count moved by more than 2 cases. Both test sets were run on the same computer."
-        ),
+        p("Cost", "section"),
         p(
             "Staged costs a little more to run. On the second test set it used "
             f"{more(one['Staged']['input_tokens'], one['Direct']['input_tokens'])} more input tokens and "
@@ -1065,7 +1062,8 @@ def main():
             f"{one['Direct']['seconds']:.2f} ({tab('one_call')}). Everything ran on my own computer, so there "
             "was no API cost."
         ),
-        p("Limits", "section"),
+        CondPageBreak(64),
+        p("Limits", "section_open"),
         p(
             "Each set has only 66 cases, so the intervals are wide, and even with both test sets together a "
             f"difference of {number_word(useful_gap).lower()} useful updates cannot be told apart from chance. The synthetic documents, CRM "

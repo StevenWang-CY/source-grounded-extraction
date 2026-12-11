@@ -2,14 +2,14 @@
 
 | Folder | What it is |
 | --- | --- |
-| `development/` | The development comparison, run on October 17. The `reviewed/` folder inside has the scores used in the reports |
-| `development-rerun/` | The same schedule on an M5 Max, to see how far results move between the two Macs |
+| `development/` | The development comparison, run on October 17. The `reviewed/` folder inside has the scores used in the report |
+| `development-rerun/` | The development comparison again, on the computer that ran everything after it. It is the before-fixes row for development |
 | `test/` | The held-out test comparison, run on November 2 with the workflow as tested (workflow 3) |
 | `fixes-development/`, `fixes-test/` | Both sets again with the four fixes (workflow 4) |
 | `second-test/` | The second test set with workflow 4 |
 | `second-test-before-fixes/` | The staged workflow on the second test set with workflow 3 |
 | `models/` | Both workflows on the second test set with Qwen3-1.7B, 8B, and 14B |
-| `variants/` | The stronger one-call workflows. Direct with thinking ran on development and the second test set. Guided direct ran on all three sets, and on the second test set with each model size |
+| `variants/` | The stronger one-call workflows. Direct with thinking is on the second test set. Guided direct ran on all three sets, and on the second test set with each model size |
 | `verifier-check/`, `verifier-check-test/`, `verifier-check-second-test/` | The verifier alone on the answer key's candidates, for each set |
 | `analysis/` | Tables built from the runs above by `scripts/analyze.py` |
 

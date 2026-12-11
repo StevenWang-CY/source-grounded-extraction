@@ -150,7 +150,7 @@ Write scoring looks at the saved CRM itself, including the target, value, date, 
 and whether unrelated records stayed the same. Main results use one execution per case and
 method, and repeats only measure consistency. Local inference bills no API cost.
 
-The reports give 95% Wilson intervals [15] for rates and an exact McNemar test [16] for paired
+The report gives 95% Wilson intervals [15] for rates and an exact McNemar test [16] for paired
 differences. The interval for a paired difference is a normal approximation. Kapoor et al. [17]
 argue that agent evaluations should look beyond accuracy and work out where a gain comes from,
 which is why the analysis also scores parts of the workflow separately.

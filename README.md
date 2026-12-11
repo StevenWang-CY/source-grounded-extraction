@@ -20,8 +20,7 @@ is older than the one already in the CRM, so the update should be rejected. Both
 extracted the same fact and matched the same record. Direct accepted the update, and staged
 rejected it when the Python rules compared the two dates.
 
-The [final report](reports/EAS_0099_Final_Report.pdf) has the full results and references. The
-earlier [progress update](reports/EAS_0099_Progress_Update.pdf) covers the development cases.
+The [final report](reports/EAS_0099_Final_Report.pdf) has the full results and references.
 
 ## Results
 
@@ -118,7 +117,7 @@ The [experiments page](docs/experiments.md) lists every saved run and how to rep
 | `data/` | Cases, answer keys, and the selected FewRel records ([notes](docs/dataset.md)) |
 | `results/` | Saved runs and the analysis built from them ([guide](results/README.md)) |
 | `configs/`, `docs/` | The run settings, and the [design](docs/design.md), [dataset](docs/dataset.md), and [experiment](docs/experiments.md) notes |
-| `assets/`, `reports/` | The figures above with their font, and the two reports |
+| `assets/`, `reports/` | The figures above with their font, and the final report |
 
 ## Data and tools
 

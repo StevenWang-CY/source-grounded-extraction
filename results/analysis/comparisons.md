@@ -4,7 +4,7 @@ Written by `scripts/analyze.py` from the saved runs.
 
 ## The staged workflow before and after the four fixes
 
-Before is workflow 3 and after is workflow 4, on the same machine. Development and test are the cases the fixes were written from, and the second test set was built afterwards. Development before the fixes is the rerun on the M5 Max, so it differs slightly from the October run in the development table.
+Before is workflow 3 and after is workflow 4, on the same computer. Development and test are the cases the fixes were written from, and the second test set was built afterwards. Development before the fixes is a rerun on that computer, so it differs slightly from the October run in the development table.
 
 | Staged | Correct writes / accept decisions | Useful updates written | Review/reject cases accepted | Correct decisions | Invalid responses |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -116,19 +116,17 @@ Qwen3-14B
 
 ## One-call workflows with Qwen3-4B
 
-Staged is the fixed workflow (workflow 4) on development and the second test set, and the workflow as tested (workflow 3) on the test set. Direct with thinking was not run on the test set.
+Staged is the fixed workflow (workflow 4) on development and the second test set, and the workflow as tested (workflow 3) on the test set. Direct with thinking is on the second test set only.
 
 Development
 
 | Workflow | Correct writes / accept decisions | Useful updates written | Review/reject cases accepted | Correct decisions | Invalid responses | Input tokens | Output tokens | Mean seconds per case |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Direct | 28/59 (35%–60%) | 28/38 (58%–85%) | 23/28 (64%–92%) | 36/66 (43%–66%) | 7 | 56462 | 8364 | 0.99 |
-| Direct with thinking | 19/40 (33%–63%) | 19/38 (35%–65%) | 10/28 (21%–54%) | 33/66 (38%–62%) | 21 | 56198 | 65251 | 6.62 |
 | Guided direct | 24/46 (38%–66%) | 24/38 (47%–77%) | 13/28 (30%–64%) | 45/66 (56%–78%) | 2 | 115136 | 8503 | 1.34 |
 | Staged | 29/30 (83%–99%) | 29/38 (61%–87%) | 0/28 (0%–12%) | 54/66 (71%–89%) | 4 | 58905 | 10246 | 1.22 |
 
 - Direct: invalid accept (3), invalid reject (4), valid accept (59)
-- Direct with thinking: invalid accept (17), invalid reject (3), invalid unreadable (1), valid accept (40), valid reject (5)
 - Guided direct: invalid reject (2), valid accept (46), valid reject (12), valid review (6)
 
 Test

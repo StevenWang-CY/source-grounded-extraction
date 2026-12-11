@@ -9,7 +9,7 @@ six experiments.
 | 1 | Does staging make the updates more reliable? | `test` |
 | 2 | Which part of staging does the work? | `development`, `test`, `second-test`, and the verifier checks, rescored |
 | 3 | Do fixes made after the test hold on new cases? | `fixes-*`, `second-test`, `second-test-before-fixes` |
-| 4 | Does a better one-call prompt close the gap? | `second-test`, `variants/thinking-*`, `variants/guided-development`, `variants/guided-test`, `variants/guided-second-test` |
+| 4 | Does a better one-call prompt close the gap? | `second-test`, `variants/thinking-second-test`, `variants/guided-development`, `variants/guided-test`, `variants/guided-second-test` |
 | 5 | Does a larger model close the gap? | `second-test`, `models/*`, `variants/guided-second-test-qwen3-*` |
 | 6 | Which review/reject cases get through? | Both test sets together: `test`, `second-test`, `second-test-before-fixes`, `variants/guided-test`, `variants/guided-second-test` |
 
@@ -33,22 +33,22 @@ main executions only, and the repeats only check consistency.
 ```
 
 Add `--resume` after an interruption. Each run keeps its inputs, settings, answers, and
-responses together. A set takes about three minutes with Qwen3-4B on an M5 Max.
+responses together. A set takes about three minutes with Qwen3-4B.
 
 ## Runs
 
 Every run below is saved in `results/`, and the [results guide](../results/README.md) says what
-is in each folder. All of them ran on the same M5 Max except the first development run.
+is in each folder. All of them ran on the same computer except the first development run.
 
 | Run | Set | What changes | Command options |
 | --- | --- | --- | --- |
-| `development`, `development-rerun` | Development | The workflow as tested (workflow 3), on two Macs | `--split dev --workflow 3` |
+| `development`, `development-rerun` | Development | The workflow as tested (workflow 3). The rerun is the before-fixes row for development | `--split dev --workflow 3` |
 | `test` | Test | The held-out comparison, workflow 3 | `--split test --workflow 3` |
 | `fixes-development`, `fixes-test` | Development, test | The four fixes (workflow 4) | `--split dev`, `--split test` |
 | `second-test` | Second test | Workflow 4 on new cases | `--split test2` |
 | `second-test-before-fixes` | Second test | Staged with workflow 3, to see what the fixes change | `--split test2 --workflow 3 --strategy staged` |
 | `models/qwen3-1.7b`, `-8b`, `-14b` | Second test | Smaller and larger models | `--split test2 --model mlx-community/Qwen3-8B-4bit` |
-| `variants/thinking-*` | Development, second test | Direct with the model's reasoning turned on | `--strategy direct --thinking --max-tokens 4096` |
+| `variants/thinking-second-test` | Second test | Direct with the model's reasoning turned on | `--strategy direct --thinking --max-tokens 4096` |
 | `variants/guided-development`, `-test`, `-second-test` | Development, test, second test | Guided direct, with checks and worked examples in the prompt | `--strategy guided` |
 | `variants/guided-second-test-qwen3-*` | Second test | Guided direct with Qwen3-1.7B, 8B, and 14B | `--split test2 --strategy guided --model mlx-community/Qwen3-8B-4bit` |
 | `verifier-check*` | All three | The verifier alone, on the answer key's candidates | `scripts/check_verifier.py --run results/test --out ...` |

@@ -58,15 +58,6 @@ Python steps means matching and the decision rules.
 | Answer-key candidate, model verifier, Python steps | 38/39 | 38/38 | 1/28 | 65/66 | 0 |
 | Answer-key candidate and flags, Python steps | 38/38 | 38/38 | 0/28 | 66/66 | 0 |
 
-The same steps on the second Mac:
-
-| Variant | Correct writes / accept decisions | Useful updates written | Review/reject cases accepted | Correct decisions | Invalid responses |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Direct | 28/59 | 28/38 | 23/28 | 36/66 | 7 |
-| Direct's candidate, Python steps, no verifier | 24/37 | 24/38 | 7/28 | 51/66 | 1 |
-| Staged extraction, Python steps, no verifier | 25/32 | 25/38 | 2/28 | 52/66 | 4 |
-| Full staged workflow | 25/30 | 25/38 | 0/28 | 54/66 | 4 |
-
 ## Review/reject cases
 
 | Kind of case | Cases | Direct accepted | Staged accepted | Stopped by the intended rule | Same, on answer-key candidates |
@@ -101,4 +92,3 @@ Wrong writes are accept decisions that did not produce a correct write. Missed u
 ## Consistency
 
 Repeated executions matched their first response in 12 of 12.
-On the second Mac the repeats matched in 12 of 12. Across the two Macs, 98 of 144 executions gave identical responses, and 136 gave the same candidate, match, and decision.
